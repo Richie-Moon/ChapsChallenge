@@ -1,0 +1,184 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Actor</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.domain</a>
+</div>
+
+<h1>Coverage Summary for Class: Actor (nz.ac.wgtn.swen225.lc.domain)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Actor</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    90%
+  </span>
+  <span class="absValue">
+    (9/10)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.domain;
+&nbsp;
+&nbsp;/**
+&nbsp; * Represents an Actor Tile on the game board. Actors include the player and enemies.
+&nbsp; *
+&nbsp; * @author Richie Moon 300663174
+&nbsp; */
+&nbsp;
+<b class="fc">&nbsp;abstract class Actor extends Interactable {</b>
+&nbsp;    /**
+&nbsp;     * The location of the actor
+&nbsp;     */
+&nbsp;    public Maze.Point location;
+&nbsp;    /**
+&nbsp;     * The direction the actor is currently facing.
+&nbsp;     */
+<b class="fc">&nbsp;    protected Direction direction = Direction.DOWN;</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns the location of the actor.
+&nbsp;     *
+&nbsp;     * @return The location of the actor.
+&nbsp;     */
+&nbsp;    public Maze.Point location() {
+<b class="fc">&nbsp;        return location;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sets the direction the actor is facing.
+&nbsp;     *
+&nbsp;     * @param direction The new direction the actor is facing.
+&nbsp;     */
+&nbsp;    public void direction(Direction direction) {
+<b class="fc">&nbsp;        this.direction = direction;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the direction of the actor
+&nbsp;     *
+&nbsp;     * @return The direction the actor is facing.
+&nbsp;     */
+&nbsp;    public Direction direction() {
+<b class="fc">&nbsp;        return direction;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set the actor&#39;s location.
+&nbsp;     *
+&nbsp;     * @param location The new location of the actor.
+&nbsp;     */
+&nbsp;    public void location(Maze.Point location) {
+<b class="fc">&nbsp;        this.location = location;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Move the actor in the given direction.
+&nbsp;     *
+&nbsp;     * @param newLocation The location to move to.
+&nbsp;     * @throws IllegalStateException If the actor cannot move to the new location (e.g. if it is not empty).
+&nbsp;     */
+&nbsp;    public void move(Maze.Point newLocation) {
+<b class="pc">&nbsp;        if (!Maze.getTile(newLocation).isWalkable()) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Actor cannot move to a non-empty tile.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        location(newLocation);</b>
+<b class="fc">&nbsp;        Maze.setInteractable(location(), this);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:19</div>
+</div>
+</body>
+</html>

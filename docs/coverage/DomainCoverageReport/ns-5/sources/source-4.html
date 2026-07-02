@@ -1,0 +1,241 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > SoundManager</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.renderer</a>
+</div>
+
+<h1>Coverage Summary for Class: SoundManager (nz.ac.wgtn.swen225.lc.renderer)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">SoundManager</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/21)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/47)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.renderer;
+&nbsp;
+&nbsp;import java.util.HashMap;
+&nbsp;import java.util.Map;
+&nbsp;import java.util.function.Supplier;
+&nbsp;
+&nbsp;/**
+&nbsp; * SoundManager is responsible for playing sounds.
+&nbsp; * It preloads all available sound files and provides methods to play, stop, and
+&nbsp; * loop sounds by their key name. In addition, it includes a priority-based
+&nbsp; * queueing system to ensure that only the most important sound effect plays
+&nbsp; * during each game update cycle.
+&nbsp; *
+&nbsp; * @author Samuel Collinson 300664167
+&nbsp; */
+&nbsp;public class SoundManager {
+&nbsp;    // Map of sound name to a Supplier of Sound objects.
+<b class="nc">&nbsp;    private static final Map&lt;String, Supplier&lt;? extends Sound&gt;&gt; sounds = new HashMap&lt;&gt;();</b>
+&nbsp;    // Singleton instances of the sounds.
+<b class="nc">&nbsp;    private static final Sound lm = new Sound(&quot;src/main/resources/assets/sounds/lobby_music.wav&quot;);</b>
+<b class="nc">&nbsp;    private static final Sound gm = new Sound(&quot;src/main/resources/assets/sounds/game_music.wav&quot;);</b>
+<b class="nc">&nbsp;    private static final Sound es = new Sound(&quot;src/main/resources/assets/sounds/enemy_sound.wav&quot;);</b>
+&nbsp;
+&nbsp;    // Map of sound name to its priority.
+<b class="nc">&nbsp;    private static final Map&lt;String, Integer&gt; soundPriorities = new HashMap&lt;&gt;();</b>
+&nbsp;    // Sound priority constants.
+&nbsp;    private static final int PRIORITY_LOW = 0;
+&nbsp;    private static final int PRIORITY_MEDIUM = 1;
+&nbsp;    private static final int PRIORITY_HIGH = 2;
+&nbsp;    /**
+&nbsp;     * Queued sound to be played.
+&nbsp;     */
+<b class="nc">&nbsp;    public static String queuedSound = null;</b>
+&nbsp;    /**
+&nbsp;     * Queued sound priority.
+&nbsp;     */
+<b class="nc">&nbsp;    public static int queuedPriority = 0;</b>
+&nbsp;
+&nbsp;    // Static block to initialise the map of sounds and their priorities.
+&nbsp;    static {
+&nbsp;        // initialise the sound map
+<b class="nc">&nbsp;        sounds.put(&quot;lobby_music&quot;, () -&gt; lm);</b>
+<b class="nc">&nbsp;        sounds.put(&quot;game_music&quot;, () -&gt; gm);</b>
+<b class="nc">&nbsp;        sounds.put(&quot;game_over&quot;, () -&gt; new Sound(&quot;src/main/resources/assets/sounds/game_over.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;info_sound&quot;, () -&gt; new Sound(&quot;src/main/resources/assets/sounds/info_sound.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;key_pickup&quot;, () -&gt; new Sound(&quot;src/main/resources/assets/sounds/key_pickup.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;level_complete&quot;, () -&gt; new Sound(&quot;src/main/resources/assets/sounds/level_complete.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;player_step&quot;, () -&gt; new Sound(&quot;src/main/resources/assets/sounds/player_step.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;treasure_pickup&quot;, () -&gt; new Sound(&quot;src/main/resources/assets/sounds/treasure_pickup.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;unlock_door&quot;, () -&gt; new Sound(&quot;src/main/resources/assets/sounds/unlock_door.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;unlock_lock&quot;, () -&gt; new Sound(&quot;src/main/resources/assets/sounds/unlock_lock.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;button&quot;, () -&gt; new Sound(&quot;src/main/resources/assets/sounds/button.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;button2&quot;, () -&gt; new Sound(&quot;src/main/resources/assets/sounds/button2.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;freezing&quot;, ()-&gt; new Sound(&quot;src/main/resources/assets/sounds/freezing.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;ice_cracking&quot;, ()-&gt; new Sound(&quot;src/main/resources/assets/sounds/ice_cracking.wav&quot;));</b>
+<b class="nc">&nbsp;        sounds.put(&quot;enemy_sound&quot;, () -&gt; es);</b>
+&nbsp;        // initialise the sound priorities
+<b class="nc">&nbsp;        soundPriorities.put(&quot;lobby_music&quot;, PRIORITY_LOW);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;game_music&quot;, PRIORITY_LOW);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;player_step&quot;, PRIORITY_LOW);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;treasure_pickup&quot;, PRIORITY_MEDIUM);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;key_pickup&quot;, PRIORITY_MEDIUM);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;info_sound&quot;, PRIORITY_MEDIUM);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;unlock_door&quot;, PRIORITY_MEDIUM);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;level_complete&quot;, PRIORITY_MEDIUM);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;game_over&quot;, PRIORITY_MEDIUM);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;button&quot;, PRIORITY_MEDIUM);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;button2&quot;, PRIORITY_MEDIUM);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;freezing&quot;, PRIORITY_MEDIUM);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;ice_cracking&quot;, PRIORITY_MEDIUM);</b>
+<b class="nc">&nbsp;        soundPriorities.put(&quot;unlock_lock&quot;, PRIORITY_HIGH);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Default constructor for SoundManager.
+&nbsp;     */
+&nbsp;    private SoundManager() {}
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Queues a sound to be played based on its priority.
+&nbsp;     * @param soundKey The name of the sound to queue.
+&nbsp;     */
+&nbsp;    public static void queueSound(String soundKey){
+<b class="nc">&nbsp;        int priority = soundPriorities.getOrDefault(soundKey, PRIORITY_LOW);</b>
+<b class="nc">&nbsp;        if(priority &gt; queuedPriority || queuedSound == null){</b>
+<b class="nc">&nbsp;            queuedSound = soundKey;</b>
+<b class="nc">&nbsp;            queuedPriority = priority;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Plays the queued sound if there is one.
+&nbsp;     */
+&nbsp;    public static void playQueuedSound(){
+<b class="nc">&nbsp;        if(queuedSound != null){</b>
+<b class="nc">&nbsp;            play(queuedSound);</b>
+<b class="nc">&nbsp;            queuedSound = null;</b>
+<b class="nc">&nbsp;            queuedPriority = 0;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Plays the sound with the given key.
+&nbsp;     * @param soundKey The name of the sound to play.
+&nbsp;     */
+&nbsp;    public static void play(String soundKey) {
+<b class="nc">&nbsp;        sounds.get(soundKey).get().playSound();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Stops the sound with the given key.
+&nbsp;     * @param soundKey The name of the sound to stop.
+&nbsp;     */
+&nbsp;    public static void stop(String soundKey) {
+<b class="nc">&nbsp;        sounds.get(soundKey).get().stopSound();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Loops the sound with the given key.
+&nbsp;     * @param soundKey The name of the sound to loop.
+&nbsp;     */
+&nbsp;    public static void loop(String soundKey) {
+<b class="nc">&nbsp;        sounds.get(soundKey).get().loopSound();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:13</div>
+</div>
+</body>
+</html>

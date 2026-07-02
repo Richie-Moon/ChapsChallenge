@@ -1,0 +1,508 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > AppWindow</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.app</a>
+</div>
+
+<h1>Coverage Summary for Class: AppWindow (nz.ac.wgtn.swen225.lc.app)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">AppWindow</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/27)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/42)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/115)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">AppWindow$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/29)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/44)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/118)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.app;
+&nbsp;
+&nbsp;import nz.ac.wgtn.swen225.lc.domain.Maze;
+&nbsp;import nz.ac.wgtn.swen225.lc.persistency.GameSaver;
+&nbsp;import nz.ac.wgtn.swen225.lc.recorder.GameReplayerGUI;
+&nbsp;import nz.ac.wgtn.swen225.lc.recorder.Recorder;
+&nbsp;import nz.ac.wgtn.swen225.lc.renderer.SoundManager;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;import java.awt.event.WindowAdapter;
+&nbsp;import java.awt.event.WindowEvent;
+&nbsp;import java.io.File;
+&nbsp;import java.util.Arrays;
+&nbsp;
+&nbsp;/**
+&nbsp; * Main application window.
+&nbsp; * Contains a menu bar and a content panel that switches between different screens using a {@link CardLayout}.
+&nbsp; *
+&nbsp; * @author Damon Sue, 300666842
+&nbsp; */
+<b class="nc">&nbsp;public class AppWindow extends JFrame {</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Maximum level number in the game
+&nbsp;     */
+<b class="nc">&nbsp;    public static int MAX_LEVEL = 2;</b>
+&nbsp;
+<b class="nc">&nbsp;    private final CardLayout cardLayout = new CardLayout();</b>
+<b class="nc">&nbsp;    private final JPanel contentPanel = new JPanel(cardLayout);</b>
+<b class="nc">&nbsp;    private int currentLevel = 1;</b>
+<b class="nc">&nbsp;    private int startTime = 60;</b>
+<b class="nc">&nbsp;    private String currentLevelFilename = &quot;level1.json&quot;;</b>
+&nbsp;    private String currentRecordingFilename;
+<b class="nc">&nbsp;    private Screen currentScreen = Screen.MAIN_MENU;</b>
+&nbsp;    private final OverlayManager overlayManager;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Construct a new application window of size 1280x720 with a menu bar and a content panel.
+&nbsp;     */
+&nbsp;    public AppWindow() {
+<b class="nc">&nbsp;        super(&quot;Chap&#39;s Challenge&quot;);</b>
+<b class="nc">&nbsp;        assert SwingUtilities.isEventDispatchThread();</b>
+&nbsp;
+&nbsp;        // Ensure the replay and save directories exist
+<b class="nc">&nbsp;        File replayDir = ReplaySelectionMenu.DIR;</b>
+<b class="nc">&nbsp;        if (!replayDir.exists() || !replayDir.isDirectory()) {</b>
+<b class="nc">&nbsp;            boolean created = replayDir.mkdirs();</b>
+<b class="nc">&nbsp;            if (!created) {</b>
+<b class="nc">&nbsp;                System.err.println(&quot;Failed to create replay directory: &quot; + replayDir.getAbsolutePath());</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        File saveDir = LoadSelectionMenu.DIR;</b>
+<b class="nc">&nbsp;        if (!saveDir.exists() || !saveDir.isDirectory()) {</b>
+<b class="nc">&nbsp;            boolean created = saveDir.mkdirs();</b>
+<b class="nc">&nbsp;            if (!created) {</b>
+<b class="nc">&nbsp;                System.err.println(&quot;Failed to create save directory: &quot; + saveDir.getAbsolutePath());</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);</b>
+<b class="nc">&nbsp;        addWindowListener(new WindowAdapter() {</b>
+&nbsp;            @Override
+&nbsp;            public void windowClosing(WindowEvent e) {
+<b class="nc">&nbsp;                if (currentScreen == Screen.GAME_PANEL) Recorder.stopRecording();</b>
+<b class="nc">&nbsp;                System.exit(0);</b>
+&nbsp;            }
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        SoundManager.loop(&quot;lobby_music&quot;);</b>
+<b class="nc">&nbsp;        Maze.setVisitor(new GameVisitor(this));</b>
+&nbsp;
+<b class="nc">&nbsp;        setSize(1280, 720);</b>
+<b class="nc">&nbsp;        setResizable(false);</b>
+<b class="nc">&nbsp;        setLayout(new BorderLayout());</b>
+<b class="nc">&nbsp;        setJMenuBar(createMenuBar());</b>
+&nbsp;
+<b class="nc">&nbsp;        BackgroundPanel background = new BackgroundPanel();</b>
+<b class="nc">&nbsp;        setContentPane(background);</b>
+&nbsp;
+<b class="nc">&nbsp;        overlayManager = new OverlayManager(this, background);</b>
+&nbsp;
+&nbsp;        // Add all screens to the content panel with their respective names
+<b class="nc">&nbsp;        Arrays.stream(Screen.values()).forEach(screen -&gt; contentPanel.add(screen.getPanel(this), screen.name()));</b>
+<b class="nc">&nbsp;        contentPanel.setOpaque(false);</b>
+&nbsp;
+<b class="nc">&nbsp;        background.add(contentPanel, BorderLayout.CENTER);</b>
+<b class="nc">&nbsp;        setScreen(Screen.MAIN_MENU);</b>
+<b class="nc">&nbsp;        setVisible(true);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get the current level of the game.
+&nbsp;     *
+&nbsp;     * @return The current level.
+&nbsp;     */
+&nbsp;    public int getLevel() {
+<b class="nc">&nbsp;        return currentLevel;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set the current level of the game.
+&nbsp;     *
+&nbsp;     * @param level The level to set as the current level.
+&nbsp;     * @throws IllegalArgumentException if the level is out of bounds.
+&nbsp;     */
+&nbsp;    public void setLevel(int level) {
+<b class="nc">&nbsp;        if (level &lt; 1 || level &gt; MAX_LEVEL) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Level must be between 1 and &quot; + MAX_LEVEL);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        currentLevel = level;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get the time left for the current save.
+&nbsp;     *
+&nbsp;     * @return The time left in seconds.
+&nbsp;     */
+&nbsp;    public int getStartTime() {
+<b class="nc">&nbsp;        return startTime;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set the time left for the current level.
+&nbsp;     *
+&nbsp;     * @param timeLeft The time left in seconds.
+&nbsp;     */
+&nbsp;    public void setStartTime(int timeLeft) {
+<b class="nc">&nbsp;        startTime = timeLeft;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get the current screen being displayed.
+&nbsp;     *
+&nbsp;     * @return The current screen.
+&nbsp;     */
+&nbsp;    public Screen currentScreen() {
+<b class="nc">&nbsp;        return currentScreen;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set the current screen to the specified screen.
+&nbsp;     *
+&nbsp;     * @param screen The screen to set as the current screen.
+&nbsp;     */
+&nbsp;    public void setScreen(Screen screen) {
+<b class="nc">&nbsp;        if (overlayManager.isVisible()) overlayManager.hide();</b>
+&nbsp;
+<b class="nc">&nbsp;        if (currentScreen == Screen.GAME_PANEL) {</b>
+<b class="nc">&nbsp;            GamePanel gamePanel = (GamePanel) Screen.GAME_PANEL.getPanel(this);</b>
+<b class="nc">&nbsp;            gamePanel.stopLevel();</b>
+<b class="nc">&nbsp;            Recorder.stopRecording();</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        SoundManager.stop(&quot;enemy_sound&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        if (screen == Screen.GAME_PANEL) {</b>
+<b class="nc">&nbsp;            SoundManager.stop(&quot;lobby_music&quot;);</b>
+<b class="nc">&nbsp;            SoundManager.loop(&quot;game_music&quot;);</b>
+&nbsp;        }
+&nbsp;        // Can&#39;t be in the above if with the same condition as we want to continue playing game music
+&nbsp;        // if we are going from one game panel to another (e.g. restarting a level)
+<b class="nc">&nbsp;        else if (currentScreen == Screen.GAME_PANEL) {</b>
+<b class="nc">&nbsp;            SoundManager.stop(&quot;game_music&quot;);</b>
+<b class="nc">&nbsp;            SoundManager.loop(&quot;lobby_music&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        if (currentScreen == Screen.GAME_REPLAYER) {</b>
+<b class="nc">&nbsp;            ((GameReplayerGUI) Screen.GAME_REPLAYER.getPanel(this)).stop();</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        currentScreen = screen;</b>
+<b class="nc">&nbsp;        screen.setUp(this);</b>
+<b class="nc">&nbsp;        cardLayout.show(contentPanel, screen.name());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get the filename of the level to be loaded.
+&nbsp;     *
+&nbsp;     * @return The filename of the level.
+&nbsp;     */
+&nbsp;    public String getLevelFilename() {
+<b class="nc">&nbsp;        return currentLevelFilename;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set the filename of the level to be loaded.
+&nbsp;     *
+&nbsp;     * @param filename The filename of the level.
+&nbsp;     */
+&nbsp;    public void setLevelFilename(String filename) {
+<b class="nc">&nbsp;        currentLevelFilename = filename;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get the filename of the recording to be loaded.
+&nbsp;     *
+&nbsp;     * @return The filename of the recording.
+&nbsp;     */
+&nbsp;    public String getRecordingFilename() {
+<b class="nc">&nbsp;        return currentRecordingFilename;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set the filename of the recording to be loaded.
+&nbsp;     *
+&nbsp;     * @param filename The filename of the recording.
+&nbsp;     */
+&nbsp;    public void setRecordingFilename(String filename) {
+<b class="nc">&nbsp;        currentRecordingFilename = filename;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Load a game from the specified level description.
+&nbsp;     *
+&nbsp;     * @param mainDescription The main description of the level.
+&nbsp;     * @param subDescription  The sub description of the level.
+&nbsp;     */
+&nbsp;    public void loadGame(String mainDescription, String subDescription) {
+<b class="nc">&nbsp;        String[] parts = mainDescription.split(&quot; &quot;);</b>
+<b class="nc">&nbsp;        int level = Integer.parseInt(parts[1]);</b>
+<b class="nc">&nbsp;        setLevel(level);</b>
+<b class="nc">&nbsp;        int timeLeft = Integer.parseInt((parts[parts.length - 2].split(&quot;s&quot;))[0]);</b>
+<b class="nc">&nbsp;        setStartTime(timeLeft);</b>
+<b class="nc">&nbsp;        setLevelFilename(FileBasedSlotSelectionMenu.filename(mainDescription, subDescription));</b>
+<b class="nc">&nbsp;        setScreen(Screen.GAME_PANEL);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Replay a recorded game from the specified recording description.
+&nbsp;     *
+&nbsp;     * @param mainDescription The main description of the recording.
+&nbsp;     * @param subDescription  The sub description of the recording.
+&nbsp;     */
+&nbsp;    public void replayGame(String mainDescription, String subDescription) {
+<b class="nc">&nbsp;        setRecordingFilename(FileBasedSlotSelectionMenu.filename(mainDescription, subDescription));</b>
+<b class="nc">&nbsp;        setScreen(Screen.GAME_REPLAYER);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Save the current game and exit to the main menu.
+&nbsp;     * Does nothing if not currently in a game.
+&nbsp;     */
+&nbsp;    public void saveAndExit() {
+<b class="nc">&nbsp;        if (currentScreen != Screen.GAME_PANEL || Maze.isGameOver()) return;</b>
+<b class="nc">&nbsp;        SoundManager.play(&quot;button&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        int timeLeft = ((GamePanel) Screen.GAME_PANEL.getPanel(this)).timeRemaining();</b>
+<b class="nc">&nbsp;        String saveTitle = String.format(&quot;Level %d - %d Treasure(s) Remaining - %ds Left&quot;,</b>
+<b class="nc">&nbsp;                getLevel(), Maze.treasuresRemaining(), timeLeft);</b>
+&nbsp;
+<b class="nc">&nbsp;        GameSaver.save(saveTitle);</b>
+<b class="nc">&nbsp;        setScreen(Screen.MAIN_MENU);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Pause the current game.
+&nbsp;     */
+&nbsp;    public void pauseGame() {
+<b class="nc">&nbsp;        SoundManager.stop(&quot;enemy_sound&quot;);</b>
+<b class="nc">&nbsp;        if (currentScreen != Screen.GAME_PANEL || overlayManager.isLevelEndOverlay()) return;</b>
+&nbsp;
+<b class="nc">&nbsp;        GamePanel gamePanel = (GamePanel) Screen.GAME_PANEL.getPanel(this);</b>
+<b class="nc">&nbsp;        gamePanel.pauseGame();</b>
+<b class="nc">&nbsp;        overlayManager.show(OverlayManager.Overlay.PAUSE);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Resume the current game.
+&nbsp;     */
+&nbsp;    public void resumeGame() {
+<b class="nc">&nbsp;        if (currentScreen != Screen.GAME_PANEL || overlayManager.isLevelEndOverlay()) return;</b>
+&nbsp;
+<b class="nc">&nbsp;        overlayManager.hide();</b>
+<b class="nc">&nbsp;        GamePanel gamePanel = (GamePanel) Screen.GAME_PANEL.getPanel(this);</b>
+<b class="nc">&nbsp;        gamePanel.resumeGame();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Show the help overlay on top of the current game panel.
+&nbsp;     */
+&nbsp;    public void showHelpOverlay() {
+<b class="nc">&nbsp;        if (overlayManager.isLevelEndOverlay()) return;</b>
+<b class="nc">&nbsp;        pauseGame();</b>
+<b class="nc">&nbsp;        overlayManager.show(OverlayManager.Overlay.HELP);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Hide the help overlay.
+&nbsp;     */
+&nbsp;    public void hideHelpOverlay() {
+<b class="nc">&nbsp;        overlayManager.hide();</b>
+<b class="nc">&nbsp;        resumeGame();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Show the level won overlay.
+&nbsp;     */
+&nbsp;    public void showLevelWonOverlay() {
+<b class="nc">&nbsp;        overlayManager.show(OverlayManager.Overlay.LEVEL_WON);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Show the level lost overlay.
+&nbsp;     */
+&nbsp;    public void showLevelLostOverlay() {
+<b class="nc">&nbsp;        pauseGame();</b>
+<b class="nc">&nbsp;        overlayManager.show(OverlayManager.Overlay.LEVEL_LOST);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Start the specified level of the game.
+&nbsp;     *
+&nbsp;     * @param level The level to start (1 or 2).
+&nbsp;     */
+&nbsp;    public void startLevel(int level) {
+<b class="nc">&nbsp;        setLevel(level);</b>
+<b class="nc">&nbsp;        setStartTime(60);</b>
+<b class="nc">&nbsp;        setLevelFilename(&quot;level&quot; + level + &quot;.json&quot;);</b>
+<b class="nc">&nbsp;        setScreen(Screen.GAME_PANEL);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Create the menu bar for the application window.
+&nbsp;     *
+&nbsp;     * @return The created menu bar.
+&nbsp;     */
+&nbsp;    private JMenuBar createMenuBar() {
+<b class="nc">&nbsp;        return Menu.create()</b>
+<b class="nc">&nbsp;                .withMenu(&quot;File&quot;, b -&gt; b</b>
+<b class="nc">&nbsp;                        .addItem(&quot;Load Game&quot;, Utility.actionWithSound(e -&gt; setScreen(Screen.LOAD_MENU), &quot;button&quot;), KeyBind.LOAD_GAME)</b>
+<b class="nc">&nbsp;                        .addItem(&quot;Exit&quot;, Utility.actionWithSound(e -&gt; setScreen(Screen.MAIN_MENU), &quot;button&quot;), KeyBind.EXIT_NO_SAVE)</b>
+<b class="nc">&nbsp;                        .addItem(&quot;Save and Exit&quot;, e -&gt; saveAndExit(), KeyBind.SAVE_AND_EXIT)</b>
+&nbsp;                )
+<b class="nc">&nbsp;                .withMenu(&quot;Game&quot;, b -&gt; b</b>
+<b class="nc">&nbsp;                        .addItem(&quot;Pause&quot;, e -&gt; pauseGame(), KeyBind.PAUSE)</b>
+<b class="nc">&nbsp;                        .addItem(&quot;Resume&quot;, e -&gt; resumeGame(), KeyBind.RESUME)</b>
+&nbsp;                )
+<b class="nc">&nbsp;                .withMenu(&quot;Level&quot;, b -&gt; b</b>
+<b class="nc">&nbsp;                        .addItem(&quot;Start Level 1&quot;, Utility.actionWithSound(e -&gt; startLevel(1), &quot;button&quot;), KeyBind.START_LEVEL_1)</b>
+<b class="nc">&nbsp;                        .addItem(&quot;Start Level 2&quot;, Utility.actionWithSound(e -&gt; startLevel(2), &quot;button&quot;), KeyBind.START_LEVEL_2)</b>
+&nbsp;                )
+<b class="nc">&nbsp;                .withMenu(&quot;Help&quot;, b -&gt; b</b>
+<b class="nc">&nbsp;                        .addItem(&quot;Game Rules&quot;, Utility.actionWithSound(e -&gt; showHelpOverlay(), &quot;button&quot;))</b>
+&nbsp;                )
+<b class="nc">&nbsp;                .build();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:13</div>
+</div>
+</body>
+</html>

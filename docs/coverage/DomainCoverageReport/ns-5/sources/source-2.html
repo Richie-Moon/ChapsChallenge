@@ -1,0 +1,304 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > RenderGame</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.renderer</a>
+</div>
+
+<h1>Coverage Summary for Class: RenderGame (nz.ac.wgtn.swen225.lc.renderer)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">RenderGame</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/92)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.renderer;
+&nbsp;
+&nbsp;import nz.ac.wgtn.swen225.lc.domain.InfoTile;
+&nbsp;import nz.ac.wgtn.swen225.lc.domain.Maze;
+&nbsp;import nz.ac.wgtn.swen225.lc.domain.Tile;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;import java.util.HashMap;
+&nbsp;
+&nbsp;/**
+&nbsp; * GamePanel is responsible for rendering the game board.
+&nbsp; * The game board has a 9x9 grid of tiles surrounding the player character.
+&nbsp; *
+&nbsp; * @author Samuel Collinson 300664167
+&nbsp; */
+&nbsp;public class RenderGame extends JPanel{
+&nbsp;    // Holds all the tile images used in the game.
+<b class="nc">&nbsp;    private static final HashMap&lt;String, Image&gt; images = new HashMap&lt;&gt;();</b>
+&nbsp;
+&nbsp;    //Static block to initialise the map of images.
+&nbsp;    static {
+<b class="nc">&nbsp;        images.put(&quot;f&quot;, image(&quot;metal_floor&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;w&quot;, image(&quot;metal_wall&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;bk&quot;, image(&quot;blue_key&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;gk&quot;, image(&quot;green_key&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;rk&quot;, image(&quot;red_key&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;bd&quot;, image(&quot;blue_door&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;gd&quot;, image(&quot;green_door&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;rd&quot;, image(&quot;red_door&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;ex&quot;, image(&quot;exit_door&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;t&quot;, image(&quot;treasure&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;l&quot;, image(&quot;lock&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;i&quot;, image(&quot;info&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;ad&quot;, image(&quot;astronaut_down&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;au&quot;, image(&quot;astronaut_up&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;al&quot;, image(&quot;astronaut_left1&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;ar&quot;, image(&quot;astronaut_right1&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;ed&quot;, image(&quot;enemy_down&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;eu&quot;, image(&quot;enemy_up&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;er&quot;, image(&quot;enemy_right&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;el&quot;, image(&quot;enemy_left&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;if&quot;, image(&quot;ice_floor&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;h&quot;, image(&quot;floor_hole&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;iad&quot;, image(&quot;ice_astronaut_down&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;iau&quot;, image(&quot;ice_astronaut_up&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;iar&quot;, image(&quot;ice_astronaut_right&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;ial&quot;, image(&quot;ice_astronaut_left&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;fad&quot;, image(&quot;frozen_astronaut_down&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;fau&quot;, image(&quot;frozen_astronaut_up&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;far&quot;, image(&quot;frozen_astronaut_right&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;fal&quot;, image(&quot;frozen_astronaut_left&quot;));</b>
+<b class="nc">&nbsp;        images.put(&quot;ul&quot;, image(&quot;unlocked_lock&quot;));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Default constructor for RenderGame.
+&nbsp;     */
+<b class="nc">&nbsp;    public RenderGame() {}</b>
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns an image of the tile.
+&nbsp;     * Uses the ImageUtils class to load the image.
+&nbsp;     * @param name filename
+&nbsp;     * @return Tile image
+&nbsp;     */
+&nbsp;    public static Image image(String name){
+<b class="nc">&nbsp;        int tileSize = 64;</b>
+<b class="nc">&nbsp;        return ImageUtils.icon(name, tileSize, tileSize).getImage();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Draws the game board around a 9x9 area centered around the player.
+&nbsp;     * Overrides the paintComponent method in JPanel.
+&nbsp;     * @param g Graphics context used for drawing
+&nbsp;     */
+&nbsp;    @Override
+&nbsp;    protected void paintComponent(Graphics g) {
+&nbsp;        // Call the superclass method to ensure proper painting of background and other components
+<b class="nc">&nbsp;        super.paintComponent(g);</b>
+&nbsp;        // Get the player&#39;s current position on the board
+<b class="nc">&nbsp;        Maze.Point playerPos = Maze.player().location();</b>
+<b class="nc">&nbsp;        int gameSize = 9;</b>
+&nbsp;        // Calculate the top left tile coordinates of the 9x9 grid
+<b class="nc">&nbsp;        int topLeftTileX = playerPos.x() - gameSize / 2;</b>
+<b class="nc">&nbsp;        int topLeftTileY = playerPos.y() - gameSize / 2;</b>
+&nbsp;        // Get the entire game board
+<b class="nc">&nbsp;        Tile[][] tileGrid = Maze.board();</b>
+&nbsp;        // Loop through the 9x9 grid
+<b class="nc">&nbsp;        for (int row = 0; row &lt; gameSize; row++) {</b>
+<b class="nc">&nbsp;            for (int col = 0; col &lt; gameSize; col++) {</b>
+&nbsp;                // Get the tile at the current position in the grid
+<b class="nc">&nbsp;                int boardX = topLeftTileX + col;</b>
+<b class="nc">&nbsp;                int boardY = topLeftTileY + row;</b>
+&nbsp;                // If tile is outside game board screen, skip it.
+<b class="nc">&nbsp;                if(!new Maze.Point(boardX, boardY).isValid()){continue;}</b>
+&nbsp;                // Get the tile and its corresponding image
+<b class="nc">&nbsp;                Tile tile = tileGrid[boardY][boardX];</b>
+<b class="nc">&nbsp;                String tileString = tile.filenameKey();</b>
+<b class="nc">&nbsp;                Image tileImage = images.get(tileString);</b>
+<b class="nc">&nbsp;                int tileSize = 64;</b>
+&nbsp;                // Draw the tile image at the current position
+<b class="nc">&nbsp;                g.drawImage(tileImage, col * tileSize, row * tileSize, tileSize, tileSize, null);</b>
+&nbsp;                // Draw the info text if the tile is an InfoTile
+<b class="nc">&nbsp;                displayInfoText(g);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Redraws the 9x9 tile grid.
+&nbsp;     */
+&nbsp;    public void updateGrid(){
+<b class="nc">&nbsp;        repaint();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Displays the info text onto the screen.
+&nbsp;     * @param g Graphics context used for drawing
+&nbsp;     */
+&nbsp;    public void displayInfoText(Graphics g) {
+<b class="nc">&nbsp;        Graphics2D g2 = (Graphics2D) g;</b>
+&nbsp;        // Get the player&#39;s current position on the board
+<b class="nc">&nbsp;        Maze.Point playerPos = Maze.player().location();</b>
+&nbsp;        // Get the tile at the player&#39;s current position
+<b class="nc">&nbsp;        Tile tile = Maze.getTile(playerPos);</b>
+&nbsp;        // Check if the tile is an InfoTile
+<b class="nc">&nbsp;        if (tile instanceof InfoTile it) {</b>
+&nbsp;            // Get the info text
+<b class="nc">&nbsp;            String text = it.text();</b>
+<b class="nc">&nbsp;            if(text == null) return;</b>
+&nbsp;            // Set up font and metrics
+<b class="nc">&nbsp;            Font font = new Font(&quot;Arial&quot;, Font.BOLD, 20);</b>
+<b class="nc">&nbsp;            g2.setFont(font);</b>
+<b class="nc">&nbsp;            FontMetrics metrics = g2.getFontMetrics(font);</b>
+<b class="nc">&nbsp;            int maxLineWidth = 300;</b>
+&nbsp;
+&nbsp;            // Split text into lines
+<b class="nc">&nbsp;            java.util.List&lt;String&gt; lines = new java.util.ArrayList&lt;&gt;();</b>
+<b class="nc">&nbsp;            for (String rawLine : text.split(&quot;\n&quot;)) {</b>
+<b class="nc">&nbsp;                StringBuilder line = new StringBuilder();</b>
+<b class="nc">&nbsp;                for (String word : rawLine.split(&quot; &quot;)) {</b>
+<b class="nc">&nbsp;                    if (metrics.stringWidth(line + word + &quot; &quot;) &gt; maxLineWidth) {</b>
+<b class="nc">&nbsp;                        lines.add(line.toString());</b>
+<b class="nc">&nbsp;                        line = new StringBuilder();</b>
+&nbsp;                    }
+<b class="nc">&nbsp;                    line.append(word).append(&quot; &quot;);</b>
+&nbsp;                }
+<b class="nc">&nbsp;                lines.add(line.toString());</b>
+&nbsp;            }
+&nbsp;
+&nbsp;            // Box dimensions
+<b class="nc">&nbsp;            int lineHeight = metrics.getHeight();</b>
+<b class="nc">&nbsp;            int boxWidth = maxLineWidth + 20;</b>
+<b class="nc">&nbsp;            int boxHeight = lineHeight * lines.size() + 20;</b>
+&nbsp;
+&nbsp;            // Tile grid info
+<b class="nc">&nbsp;            int tileSize = 64;</b>
+<b class="nc">&nbsp;            int gameSize = 9;</b>
+&nbsp;
+&nbsp;            // Center of 9x9 grid
+<b class="nc">&nbsp;            int gridCenterX = tileSize * gameSize / 2;</b>
+&nbsp;            // Position of info box
+<b class="nc">&nbsp;            int boxX = gridCenterX - boxWidth / 2;</b>
+<b class="nc">&nbsp;            int boxY = getHeight() / 2 + 32;</b>
+&nbsp;
+&nbsp;            // Draw box
+<b class="nc">&nbsp;            g2.setColor(new Color(50, 50, 50, 200));</b>
+<b class="nc">&nbsp;            g2.fillRoundRect(boxX, boxY, boxWidth, boxHeight, 15, 15);</b>
+&nbsp;
+&nbsp;            // Draw border
+<b class="nc">&nbsp;            g2.setColor(Color.YELLOW);</b>
+<b class="nc">&nbsp;            g2.setStroke(new BasicStroke(2));</b>
+<b class="nc">&nbsp;            g2.drawRoundRect(boxX, boxY, boxWidth, boxHeight, 15, 15);</b>
+&nbsp;
+&nbsp;            // Draw each line of text
+<b class="nc">&nbsp;            g2.setColor(Color.WHITE);</b>
+<b class="nc">&nbsp;            int textY = boxY + 10 + metrics.getAscent();</b>
+<b class="nc">&nbsp;            for (String l : lines) {</b>
+<b class="nc">&nbsp;                int textWidth = metrics.stringWidth(l.trim());</b>
+<b class="nc">&nbsp;                int textX = boxX + (boxWidth - textWidth) / 2;</b>
+<b class="nc">&nbsp;                g2.drawString(l, textX, textY);</b>
+<b class="nc">&nbsp;                textY += lineHeight;</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:13</div>
+</div>
+</body>
+</html>

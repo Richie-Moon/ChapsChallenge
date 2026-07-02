@@ -1,0 +1,696 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Maze</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.domain</a>
+</div>
+
+<h1>Coverage Summary for Class: Maze (nz.ac.wgtn.swen225.lc.domain)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Maze</td>
+<td class="coverageStat">
+  <span class="percent">
+    71%
+  </span>
+  <span class="absValue">
+    (22/31)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (37/74)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    69.6%
+  </span>
+  <span class="absValue">
+    (94/135)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">Maze$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">Maze$Point</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    58.3%
+  </span>
+  <span class="absValue">
+    (7/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    77.8%
+  </span>
+  <span class="absValue">
+    (7/9)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    75%
+  </span>
+  <span class="absValue">
+    (27/36)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    51.2%
+  </span>
+  <span class="absValue">
+    (44/86)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    70.3%
+  </span>
+  <span class="absValue">
+    (102/145)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.domain;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.Arrays;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;/**
+&nbsp; * Represents the maze game board.
+&nbsp; *
+&nbsp; * @author Richie Moon 300663174
+&nbsp; */
+<b class="fc">&nbsp;public class Maze {</b>
+&nbsp;    /**
+&nbsp;     * The enemies in the maze.
+&nbsp;     */
+<b class="fc">&nbsp;    private static final List&lt;Enemy&gt; enemies = new ArrayList&lt;&gt;();</b>
+&nbsp;    /**
+&nbsp;     * Whether the game is completed.
+&nbsp;     */
+<b class="fc">&nbsp;    static boolean gameCompleted = false;</b>
+&nbsp;    /**
+&nbsp;     * Whether the board has been set.
+&nbsp;     */
+<b class="fc">&nbsp;    private static boolean boardSet = false;</b>
+&nbsp;    /**
+&nbsp;     * The controllable player character.
+&nbsp;     */
+&nbsp;    private static Player player;
+&nbsp;    /**
+&nbsp;     * The number of treasures remaining in the level.
+&nbsp;     */
+&nbsp;    private static int treasuresRemaining;
+&nbsp;    /**
+&nbsp;     * The visitor for the maze. Triggers on maze events.
+&nbsp;     */
+<b class="fc">&nbsp;    private static Visitor visitor = new Visitor() {</b>
+&nbsp;    };
+&nbsp;    /**
+&nbsp;     * The maze board.
+&nbsp;     */
+&nbsp;    private static Tile[][] board;
+&nbsp;    /**
+&nbsp;     * The width of the maze board.
+&nbsp;     */
+&nbsp;    private static int width;
+&nbsp;    /**
+&nbsp;     * The height of the maze board.
+&nbsp;     */
+&nbsp;    private static int height;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Private constructor to prevent instantiation.
+&nbsp;     */
+&nbsp;    private Maze() {
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get the player on the board
+&nbsp;     *
+&nbsp;     * @return The player character.
+&nbsp;     * @throws IllegalStateException If the board has not been set.
+&nbsp;     */
+&nbsp;    public static Player player() {
+<b class="pc">&nbsp;        if (!boardSet) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Maze board not set.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return player;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set the player character.
+&nbsp;     *
+&nbsp;     * @param newPlayer Sets the player character.
+&nbsp;     * @throws IllegalStateException If the board has not been set.
+&nbsp;     */
+&nbsp;    public static void player(Player newPlayer) {
+<b class="nc">&nbsp;        if (!boardSet) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Maze board not set.&quot;);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        player = newPlayer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sets the maze board and the number of treasures in the level.
+&nbsp;     *
+&nbsp;     * @param newBoard     The new board to set.
+&nbsp;     * @param numTreasures The number of treasures in the level.
+&nbsp;     * @param p            The player character.
+&nbsp;     * @throws IllegalStateException    If the board has already been set.
+&nbsp;     * @throws IllegalArgumentException If the player location is invalid.
+&nbsp;     */
+&nbsp;    public static void setupBoard(Tile[][] newBoard, int numTreasures, Player p) {
+<b class="fc">&nbsp;        treasuresRemaining(numTreasures);</b>
+&nbsp;
+&nbsp;        // Could change to auto clear.
+<b class="pc">&nbsp;        if (boardSet) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Maze board already set. Clear the board first. &quot;);</b>
+<b class="pc">&nbsp;        } else if (!isBoardValid(newBoard)) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Invalid board shape.&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        boardSet = true;</b>
+<b class="fc">&nbsp;        height = newBoard.length;</b>
+<b class="fc">&nbsp;        width = newBoard[0].length;</b>
+<b class="fc">&nbsp;        board = newBoard;</b>
+<b class="fc">&nbsp;        gameCompleted = false;</b>
+<b class="fc">&nbsp;        player = p;</b>
+<b class="fc">&nbsp;        player.reset();</b>
+<b class="pc">&nbsp;        if (board[player.location().y()][player.location().x()].isIce()) {</b>
+<b class="nc">&nbsp;            player.onIce(true);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        Lock.setLock(numTreasures != 0);</b>
+<b class="fc">&nbsp;        visitor().onGameStart();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Validates the board by checking if: &lt;br&gt;
+&nbsp;     * 1. There is only 1 player, lock and exit. &lt;br&gt;
+&nbsp;     * 2. The number of columns are the same across each row.
+&nbsp;     *
+&nbsp;     * @param board The board to validate.
+&nbsp;     * @return True if the board is valid, false otherwise.
+&nbsp;     * @throws IllegalArgumentException If the board is invalid.
+&nbsp;     */
+&nbsp;    private static boolean isBoardValid(Tile[][] board) {
+<b class="pc">&nbsp;        if (!checkNumPlayers(board)) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Invalid board shape.&quot;);</b>
+&nbsp;        }
+<b class="pc">&nbsp;        if (!checkNumLocks(board)) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Board must have exactly 1 Lock tile, or 0 remaining treasures.&quot;);</b>
+&nbsp;        }
+<b class="pc">&nbsp;        if (!checkNumExits(board)) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Board must have exactly 1 Exit tile.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return checkValidShape(board);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks that there is exactly one player on the board.
+&nbsp;     *
+&nbsp;     * @param board The board to check.
+&nbsp;     * @return True if there is exactly one player, false otherwise.
+&nbsp;     */
+&nbsp;    private static boolean checkNumPlayers(Tile[][] board) {
+<b class="fc">&nbsp;        return Arrays.stream(board)</b>
+<b class="fc">&nbsp;                .map(Arrays::asList)</b>
+<b class="fc">&nbsp;                .flatMap(List::stream)</b>
+<b class="fc">&nbsp;                .filter(tile -&gt; tile.interactable() instanceof Player)</b>
+<b class="fc">&nbsp;                .count() == 1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks that there is exactly one lock on the board.
+&nbsp;     *
+&nbsp;     * @param board The board to check.
+&nbsp;     * @return True if there is exactly one lock, false otherwise.
+&nbsp;     */
+&nbsp;    private static boolean checkNumLocks(Tile[][] board) {
+<b class="fc">&nbsp;        boolean hasLock = Arrays.stream(board)</b>
+<b class="fc">&nbsp;                .map(Arrays::asList)</b>
+<b class="fc">&nbsp;                .flatMap(List::stream)</b>
+<b class="fc">&nbsp;                .filter(tile -&gt; tile.interactable() instanceof Lock)</b>
+<b class="fc">&nbsp;                .count() == 1;</b>
+<b class="pc">&nbsp;        return hasLock || treasuresRemaining() == 0;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks that there is exactly one exit on the board.
+&nbsp;     *
+&nbsp;     * @param board The board to check.
+&nbsp;     * @return True if there is exactly one exit, false otherwise.
+&nbsp;     */
+&nbsp;    private static boolean checkNumExits(Tile[][] board) {
+<b class="fc">&nbsp;        return Arrays.stream(board).map(Arrays::asList).flatMap(List::stream).filter(tile -&gt; tile.interactable() instanceof Exit).count() == 1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks that the board is a valid shape (i.e. all rows have the same number of columns).
+&nbsp;     *
+&nbsp;     * @param board The board to check.
+&nbsp;     * @return True if the board is a valid shape, false otherwise.
+&nbsp;     */
+&nbsp;    private static boolean checkValidShape(Tile[][] board) {
+<b class="pc">&nbsp;        return Arrays.stream(board).allMatch(row -&gt; row.length == board[0].length);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Clears the maze board.
+&nbsp;     */
+&nbsp;    public static void clearBoard() {
+<b class="fc">&nbsp;        boardSet = false;</b>
+<b class="fc">&nbsp;        enemies.clear();</b>
+&nbsp;        // Maybe unnecessary
+<b class="fc">&nbsp;        if (player != null) {</b>
+<b class="fc">&nbsp;            player.clearKeys();</b>
+&nbsp;        }
+<b class="fc">&nbsp;        board = null;</b>
+<b class="fc">&nbsp;        treasuresRemaining = 0;</b>
+<b class="fc">&nbsp;        height = 0;</b>
+<b class="fc">&nbsp;        width = 0;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the game board.
+&nbsp;     *
+&nbsp;     * @return the game board.
+&nbsp;     * @throws IllegalStateException If the board has not been set.
+&nbsp;     */
+&nbsp;    public static Tile[][] board() {
+<b class="pc">&nbsp;        if (!boardSet) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Maze board not set.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return board;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the tile at the given point.
+&nbsp;     *
+&nbsp;     * @param point The location to get the tile from.
+&nbsp;     * @return The tile at the given point.
+&nbsp;     * @throws IllegalStateException    If the board has not been set.
+&nbsp;     * @throws IllegalArgumentException If the point is on a void tile.
+&nbsp;     */
+&nbsp;    public static Tile getTile(Point point) {
+<b class="pc">&nbsp;        if (!boardSet) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Maze board not set.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        Tile at = board[point.y][point.x];</b>
+<b class="pc">&nbsp;        if (at.isVoid()) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Point is on void tile.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return at;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sets the interactable at the given point.
+&nbsp;     *
+&nbsp;     * @param point        The location to set the interactable.
+&nbsp;     * @param interactable The interactable to set.
+&nbsp;     * @throws IllegalStateException    If the board has not been set.
+&nbsp;     * @throws IllegalArgumentException If the point is invalid.
+&nbsp;     */
+&nbsp;    public static void setInteractable(Point point, Interactable interactable) {
+<b class="pc">&nbsp;        if (!boardSet) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Maze board not set.&quot;);</b>
+&nbsp;        }
+<b class="pc">&nbsp;        if (!point.isValid()) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Invalid point.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        Tile at = getTile(point);</b>
+&nbsp;        // Could check if tile is empty
+<b class="fc">&nbsp;        at.interactable(interactable);</b>
+&nbsp;
+<b class="pc">&nbsp;        assert at.interactable() == interactable;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Clears the interactable at the given point (replaces with void).
+&nbsp;     *
+&nbsp;     * @param point The location to set the interactable.
+&nbsp;     */
+&nbsp;    public static void clearInteractable(Point point) {
+<b class="fc">&nbsp;        setInteractable(point, Interactable.of(&quot;&quot;));</b>
+<b class="pc">&nbsp;        assert getTile(point).interactable().isVoid();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the width of the maze board.
+&nbsp;     *
+&nbsp;     * @return the width of the maze board.
+&nbsp;     */
+&nbsp;    public static int width() {
+<b class="nc">&nbsp;        return width;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the height of the maze board.
+&nbsp;     *
+&nbsp;     * @return the height of the maze board.
+&nbsp;     */
+&nbsp;    public static int height() {
+<b class="nc">&nbsp;        return height;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Adds an enemy to the board
+&nbsp;     *
+&nbsp;     * @param enemy The enemy to add (its location should already be set).
+&nbsp;     */
+&nbsp;    public static void addEnemy(Enemy enemy) {
+<b class="fc">&nbsp;        enemies.add(enemy);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the number of treasures remaining.
+&nbsp;     *
+&nbsp;     * @return the number of treasures remaining.
+&nbsp;     */
+&nbsp;    public static int treasuresRemaining() {
+<b class="fc">&nbsp;        return treasuresRemaining;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set the number of treasures remaining.
+&nbsp;     *
+&nbsp;     * @param numRemaining Set the number of treasures remaining.
+&nbsp;     */
+&nbsp;    private static void treasuresRemaining(int numRemaining) {
+<b class="fc">&nbsp;        treasuresRemaining = numRemaining;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Decrements the number of treasures remaining.
+&nbsp;     *
+&nbsp;     * @throws IllegalStateException If the board has not been set.
+&nbsp;     * @throws IllegalStateException If there are no treasures remaining.
+&nbsp;     */
+&nbsp;    public static void collectTreasure() {
+<b class="nc">&nbsp;        if (!boardSet) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Maze board not set.&quot;);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (treasuresRemaining == 0) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;No treasures remaining.&quot;);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        treasuresRemaining--;</b>
+<b class="nc">&nbsp;        if (treasuresRemaining == 0) {</b>
+<b class="nc">&nbsp;            Lock.setLock(false);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the enemies in the maze.
+&nbsp;     *
+&nbsp;     * @return The enemies in the maze.
+&nbsp;     */
+&nbsp;    public static List&lt;Enemy&gt; enemies() {
+<b class="fc">&nbsp;        return enemies;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Interacts with the interactable on the tile in the given direction and moves the player if the tile is walkable.
+&nbsp;     *
+&nbsp;     * @param direction The direction to move in.
+&nbsp;     * @throws IllegalStateException If the board has not been set.
+&nbsp;     */
+&nbsp;    public static void move(Direction direction) {
+<b class="pc">&nbsp;        if (!boardSet) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Maze board not set.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        if (player.isFrozen()) {</b>
+&nbsp;            return;
+&nbsp;        }
+<b class="fc">&nbsp;        player.direction(direction);</b>
+<b class="fc">&nbsp;        Point current = player.location;</b>
+<b class="fc">&nbsp;        Point movingTo = player.location.add(direction);</b>
+<b class="fc">&nbsp;        Tile destTile = getTile(movingTo);</b>
+<b class="fc">&nbsp;        if (destTile.isWalkable()) {</b>
+<b class="fc">&nbsp;            destTile.interact(movingTo);</b>
+<b class="fc">&nbsp;            clearInteractable(current);</b>
+<b class="fc">&nbsp;            player.move(movingTo);</b>
+<b class="pc">&nbsp;            assert player.location().equals(movingTo);</b>
+&nbsp;
+<b class="pc">&nbsp;            if (enemyWithinRange()) {</b>
+<b class="nc">&nbsp;                visitor().playerInRangeOfEnemy();</b>
+&nbsp;            } else {
+<b class="fc">&nbsp;                visitor().playerOutOfRangeOfEnemy();</b>
+&nbsp;            }
+&nbsp;        } else {
+<b class="pc">&nbsp;            assert player.location().equals(current);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Moves all enemies in the maze.
+&nbsp;     */
+&nbsp;    public static void moveEnemies() {
+<b class="pc">&nbsp;        if (!boardSet) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Maze board not set.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        for (Enemy e : enemies) {</b>
+<b class="fc">&nbsp;            Point currentLocation = e.location();</b>
+&nbsp;            Point newLocation;
+&nbsp;            Direction moving;
+&nbsp;            Tile destTile;
+&nbsp;            do {
+<b class="fc">&nbsp;                moving = e.nextDir();</b>
+<b class="fc">&nbsp;                newLocation = e.location().add(moving);</b>
+<b class="fc">&nbsp;                destTile = getTile(newLocation);</b>
+<b class="pc">&nbsp;            } while (!destTile.allowsEnemy() || !(destTile.isEmpty() || destTile.interactable().isPlayer()));</b>
+<b class="fc">&nbsp;            e.direction(moving);</b>
+<b class="fc">&nbsp;            destTile.interact(newLocation);</b>
+<b class="fc">&nbsp;            e.move(newLocation);</b>
+<b class="fc">&nbsp;            clearInteractable(currentLocation);</b>
+<b class="pc">&nbsp;            assert e.location().equals(newLocation);</b>
+&nbsp;        }
+&nbsp;
+<b class="pc">&nbsp;        if (enemyWithinRange()) {</b>
+<b class="nc">&nbsp;            visitor().playerInRangeOfEnemy();</b>
+&nbsp;        } else {
+<b class="fc">&nbsp;            visitor().playerOutOfRangeOfEnemy();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Whether any enemies are within range of the player.
+&nbsp;     *
+&nbsp;     * @return True if enemies are within range, false otherwise.
+&nbsp;     */
+&nbsp;    public static boolean enemyWithinRange() {
+<b class="fc">&nbsp;        int range = 6;</b>
+<b class="pc">&nbsp;        return enemies.stream().anyMatch(e -&gt; Point.distance(e.location(), player.location()) &lt;= range);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the tiles on the maze board as a 2D array
+&nbsp;     *
+&nbsp;     * @return A string representation of the tiles on the maze board.
+&nbsp;     */
+&nbsp;    public static String tilesAsString() {
+<b class="nc">&nbsp;        StringBuilder sb = new StringBuilder();</b>
+<b class="nc">&nbsp;        Arrays.stream(board).map(Arrays::asList).forEach(l -&gt; {</b>
+<b class="nc">&nbsp;            l.forEach(t -&gt; sb.append(t.toString()));</b>
+<b class="nc">&nbsp;            sb.append(&quot;\n&quot;);</b>
+&nbsp;        });
+<b class="nc">&nbsp;        return sb.toString();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the interactables on the maze board as a 2D array
+&nbsp;     *
+&nbsp;     * @return A string representation of the interactables on the maze board.
+&nbsp;     */
+&nbsp;    public static String interactablesAsString() {
+<b class="nc">&nbsp;        StringBuilder sb = new StringBuilder();</b>
+<b class="nc">&nbsp;        Arrays.stream(board).map(Arrays::asList).forEach(l -&gt; {</b>
+<b class="nc">&nbsp;            l.forEach(t -&gt; sb.append(t.interactable().toString()));</b>
+<b class="nc">&nbsp;            sb.append(&quot;\n&quot;);</b>
+&nbsp;        });
+<b class="nc">&nbsp;        return sb.toString();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks if the game is over (player dead or level complete).
+&nbsp;     *
+&nbsp;     * @return True if the game is over, false otherwise.
+&nbsp;     */
+&nbsp;    public static boolean isGameOver() {
+<b class="nc">&nbsp;        if (!boardSet) {</b>
+<b class="nc">&nbsp;            throw new IllegalStateException(&quot;Maze board not set.&quot;);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return !player.alive() || gameCompleted;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sets the visitor for the maze.
+&nbsp;     *
+&nbsp;     * @param visitor The visitor to set.
+&nbsp;     */
+&nbsp;    public static void setVisitor(Visitor visitor) {
+<b class="fc">&nbsp;        Maze.visitor = visitor;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the visitor for the maze.
+&nbsp;     *
+&nbsp;     * @return The visitor for the maze.
+&nbsp;     */
+&nbsp;    public static Visitor visitor() {
+<b class="fc">&nbsp;        return visitor;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * A record class for a point in the maze.
+&nbsp;     *
+&nbsp;     * @param x the x coordinate.
+&nbsp;     * @param y the y coordinate.
+&nbsp;     */
+<b class="fc">&nbsp;    public record Point(int x, int y) {</b>
+&nbsp;
+&nbsp;        /**
+&nbsp;         * Calculates the distance between two points.
+&nbsp;         *
+&nbsp;         * @param p1 The first point.
+&nbsp;         * @param p2 The second point.
+&nbsp;         * @return The distance between the two points.
+&nbsp;         */
+&nbsp;        public static double distance(Point p1, Point p2) {
+<b class="fc">&nbsp;            return Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        /**
+&nbsp;         * Checks if a given point is valid
+&nbsp;         *
+&nbsp;         * @return True if the point is valid, false otherwise.
+&nbsp;         * @throws IllegalStateException If the board has not been set.
+&nbsp;         */
+&nbsp;        public boolean isValid() {
+<b class="pc">&nbsp;            if (!Maze.boardSet) {</b>
+<b class="nc">&nbsp;                throw new IllegalStateException(&quot;Cannot check validity of Point: maze board not set.&quot;);</b>
+&nbsp;            }
+<b class="pc">&nbsp;            return x &gt;= 0 &amp;&amp; x &lt; Maze.width &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; Maze.height;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        /**
+&nbsp;         * Adds the given direction to the point.
+&nbsp;         *
+&nbsp;         * @param direction The direction to add.
+&nbsp;         * @return The point with the direction added.
+&nbsp;         * @throws IllegalArgumentException If the point is invalid.
+&nbsp;         */
+&nbsp;        public Point add(Direction direction) {
+<b class="fc">&nbsp;            Point moved = new Point(x + direction.deltaX(), y + direction.deltaY());</b>
+<b class="pc">&nbsp;            if (!moved.isValid()) {</b>
+<b class="nc">&nbsp;                throw new IllegalArgumentException(&quot;Cannot move to invalid point.&quot;);</b>
+&nbsp;            }
+<b class="fc">&nbsp;            return moved;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:19</div>
+</div>
+</body>
+</html>

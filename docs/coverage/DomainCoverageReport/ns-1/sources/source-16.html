@@ -1,0 +1,271 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ReplayGamePanel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.app</a>
+</div>
+
+<h1>Coverage Summary for Class: ReplayGamePanel (nz.ac.wgtn.swen225.lc.app)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ReplayGamePanel</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/35)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.app;
+&nbsp;
+&nbsp;import nz.ac.wgtn.swen225.lc.domain.Direction;
+&nbsp;import nz.ac.wgtn.swen225.lc.domain.Enemy;
+&nbsp;import nz.ac.wgtn.swen225.lc.domain.Maze;
+&nbsp;import nz.ac.wgtn.swen225.lc.domain.Player;
+&nbsp;import nz.ac.wgtn.swen225.lc.persistency.GameLoader;
+&nbsp;import nz.ac.wgtn.swen225.lc.persistency.SaveInfo;
+&nbsp;import nz.ac.wgtn.swen225.lc.recorder.Action;
+&nbsp;import nz.ac.wgtn.swen225.lc.renderer.SoundManager;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;/**
+&nbsp; * Game menu where the replay is viewed, including the side panel for inventory and status.
+&nbsp; *
+&nbsp; * @author Damon Sue, 300666842
+&nbsp; */
+&nbsp;public class ReplayGamePanel extends GamePanel {
+&nbsp;    /**
+&nbsp;     * Create the panel for the game to be played in.
+&nbsp;     *
+&nbsp;     * @param window the application window
+&nbsp;     */
+&nbsp;    public ReplayGamePanel(AppWindow window) {
+<b class="nc">&nbsp;        super(window);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get the current positions of all enemies in the maze.
+&nbsp;     *
+&nbsp;     * @return A list of enemy positions.
+&nbsp;     */
+&nbsp;    public static List&lt;Action.EnemyPosition&gt; getEnemyPositions() {
+<b class="nc">&nbsp;        return Maze.enemies().stream()</b>
+<b class="nc">&nbsp;                .map((Enemy e) -&gt; new Action.EnemyPosition(e.location().x(), e.location().y(), e.direction().toString().toLowerCase()))</b>
+<b class="nc">&nbsp;                .toList();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Restore enemy positions from a list of saved enemy positions.
+&nbsp;     *
+&nbsp;     * @param enemyPositions The list of saved enemy positions.
+&nbsp;     */
+&nbsp;    public void restoreEnemyPositions(List&lt;Action.EnemyPosition&gt; enemyPositions) {
+<b class="nc">&nbsp;        if (enemyPositions == null) return;</b>
+&nbsp;
+<b class="nc">&nbsp;        List&lt;Enemy&gt; enemies = Maze.enemies();</b>
+&nbsp;
+<b class="nc">&nbsp;        for (int i = 0; i &lt; Math.min(enemies.size(), enemyPositions.size()); i++) {</b>
+<b class="nc">&nbsp;            Enemy enemy = enemies.get(i);</b>
+<b class="nc">&nbsp;            Action.EnemyPosition pos = enemyPositions.get(i);</b>
+&nbsp;
+<b class="nc">&nbsp;            Maze.clearInteractable(enemy.location());</b>
+&nbsp;
+<b class="nc">&nbsp;            Maze.Point newLocation = new Maze.Point(pos.x(), pos.y());</b>
+<b class="nc">&nbsp;            enemy.move(newLocation);</b>
+<b class="nc">&nbsp;            enemy.direction(Direction.fromString(pos.direction()));</b>
+&nbsp;
+<b class="nc">&nbsp;            Maze.setInteractable(newLocation, enemy);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        repaint();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Reset the game to a specific saved state.
+&nbsp;     *
+&nbsp;     * @param state The saved state to reset to.
+&nbsp;     */
+&nbsp;    public void resetToState(SaveInfo state) {
+<b class="nc">&nbsp;        Maze.clearBoard();</b>
+<b class="nc">&nbsp;        GameLoader.createObjects(state);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Stop the enemy sound effect.
+&nbsp;     */
+&nbsp;    public void stopEnemySound() {
+<b class="nc">&nbsp;        SoundManager.stop(&quot;enemy_sound&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Move all enemies in the maze and repaint the panel.
+&nbsp;     */
+&nbsp;    public void moveEnemies() {
+<b class="nc">&nbsp;        Maze.moveEnemies();</b>
+<b class="nc">&nbsp;        repaint();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set the player&#39;s freeze time to the specified value.
+&nbsp;     *
+&nbsp;     * @param time The freeze time to set.
+&nbsp;     */
+&nbsp;    public void setFreezeTime(int time) {
+<b class="nc">&nbsp;        Player.instance().setFreezeTime(time);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Pause the player&#39;s freeze timer.
+&nbsp;     */
+&nbsp;    public void pauseFreezeTimer() {
+<b class="nc">&nbsp;        if (!Player.instance().isFrozen()) return;</b>
+<b class="nc">&nbsp;        Player.instance().pauseTimer();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Resume the player&#39;s freeze timer.
+&nbsp;     */
+&nbsp;    public void resumeFreezeTimer() {
+<b class="nc">&nbsp;        if (!Player.instance().isFrozen()) return;</b>
+<b class="nc">&nbsp;        Player.instance().resumeTimer();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Unfreeze the player.
+&nbsp;     */
+&nbsp;    public void unFreeze() {
+<b class="nc">&nbsp;        Player.instance().unFreeze();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Manually move the player in the specified direction.
+&nbsp;     *
+&nbsp;     * @param movementDirection The direction to move the player (&quot;up&quot;, &quot;down&quot;, &quot;left&quot;, &quot;right&quot;).
+&nbsp;     */
+&nbsp;    public void manualMove(String movementDirection) {
+<b class="nc">&nbsp;        Maze.move(Direction.fromString(movementDirection.toLowerCase()));</b>
+<b class="nc">&nbsp;        super.sidePanel().update();</b>
+<b class="nc">&nbsp;        repaint();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Manually move the player in the specified direction and play the queued sound.
+&nbsp;     *
+&nbsp;     * @param movementDirection The direction to move the player (&quot;up&quot;, &quot;down&quot;, &quot;left&quot;, &quot;right&quot;).
+&nbsp;     */
+&nbsp;    public void manualMoveWithSound(String movementDirection) {
+<b class="nc">&nbsp;        SoundManager.queuedSound = null;</b>
+<b class="nc">&nbsp;        SoundManager.queuedPriority = 0;</b>
+<b class="nc">&nbsp;        manualMove(movementDirection);</b>
+<b class="nc">&nbsp;        SoundManager.playQueuedSound();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void startCountdown(int seconds) {
+&nbsp;        // Do nothing, no countdown in replay
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void refreshKeyBinds() {
+&nbsp;        // Do nothing, no key binds in replay
+<b class="nc">&nbsp;    }</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:13</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,985 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GameReplayerGUI</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.recorder</a>
+</div>
+
+<h1>Coverage Summary for Class: GameReplayerGUI (nz.ac.wgtn.swen225.lc.recorder)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GameReplayerGUI</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/40)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/90)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/284)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">GameReplayerGUI$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">GameReplayerGUI$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/5)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">GameReplayerGUI$PlaybackMode</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/7)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/48)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/90)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/302)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.recorder;
+&nbsp;
+&nbsp;import com.google.gson.Gson;
+&nbsp;import nz.ac.wgtn.swen225.lc.app.AppWindow;
+&nbsp;import nz.ac.wgtn.swen225.lc.app.GameButton;
+&nbsp;import nz.ac.wgtn.swen225.lc.app.Futura;
+&nbsp;import nz.ac.wgtn.swen225.lc.app.Screen;
+&nbsp;import nz.ac.wgtn.swen225.lc.app.ReplayGamePanel;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;import java.awt.event.ActionListener;
+&nbsp;import java.io.FileReader;
+&nbsp;import java.util.Comparator;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;/**
+&nbsp; * GameReplayer is responsible for loading and replaying game recordings.
+&nbsp; * It manages the current recording and uses the ReplayController
+&nbsp; * to control playback operations such as play, pause, and replay speed.
+&nbsp; *
+&nbsp; * @author Jacob Purdue 300664166
+&nbsp; */
+&nbsp;public class GameReplayerGUI extends JPanel {
+&nbsp;    /**
+&nbsp;     * Enum representing the different playback modes.
+&nbsp;     */
+<b class="nc">&nbsp;    public enum PlaybackMode {</b>
+&nbsp;        /** Playback mode not yet selected. */
+<b class="nc">&nbsp;        NOT_SELECTED(&quot;Not Selected&quot;),</b>
+&nbsp;        /** Playback mode set to automatic. */
+<b class="nc">&nbsp;        AUTOMATIC(&quot;Automatic&quot;),</b>
+&nbsp;        /** Playback mode set to manual. */
+<b class="nc">&nbsp;        STEP_BY_STEP(&quot;Step-by-Step&quot;);</b>
+&nbsp;
+&nbsp;        private final String displayName;
+&nbsp;
+<b class="nc">&nbsp;        PlaybackMode(String displayName) {</b>
+<b class="nc">&nbsp;            this.displayName = displayName;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        @Override
+&nbsp;        public String toString() {
+<b class="nc">&nbsp;            return displayName;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    // Playback and recording state variables
+&nbsp;    private boolean isPlaying;
+&nbsp;    private Recorder currentRecording;
+&nbsp;    private final ReplayController controller;
+&nbsp;    private final AppWindow appWindow;
+&nbsp;    private String currentRecordingFilename;
+<b class="nc">&nbsp;    private PlaybackMode currentMode = PlaybackMode.NOT_SELECTED;</b>
+&nbsp;
+&nbsp;    // UI Components
+&nbsp;    private JSlider timeSlider;
+&nbsp;    private JButton playPauseButton;
+&nbsp;    private JButton previousFrameButton;
+&nbsp;    private JButton nextFrameButton;
+&nbsp;    private JLabel timeLabel;
+&nbsp;    private JLabel modeLabel;
+&nbsp;    private JLabel speedLabel;
+&nbsp;    private ReplayGamePanel gameDisplayArea;
+&nbsp;
+&nbsp;    // Playback state
+<b class="nc">&nbsp;    private int currentTimeMs = 0;</b>
+<b class="nc">&nbsp;    private int maxTimeMs = 180000; // 180 seconds in milliseconds</b>
+<b class="nc">&nbsp;    private int startTime = 60;</b>
+<b class="nc">&nbsp;    private final double[] speedOptions = {0.5, 1.0, 2.0, 4.0, 8.0};</b>
+<b class="nc">&nbsp;    private int currentSpeedIndex = 1;</b>
+<b class="nc">&nbsp;    private int displayLevel = 1;</b>
+<b class="nc">&nbsp;    private final int defaultFreezeTime = 3000;</b>
+&nbsp;
+&nbsp;    // Step-by-step mode vars
+<b class="nc">&nbsp;    private int currentActionIndex = -1;</b>
+<b class="nc">&nbsp;    private List&lt;Action&gt; sortedActions = new ArrayList&lt;&gt;();</b>
+<b class="nc">&nbsp;    private boolean isSeekingFrame = false;</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Creates a new GameReplayer instance.
+&nbsp;     *
+&nbsp;     * @param aw the AppWindow instance that created this GameReplayer instance.
+&nbsp;     */
+<b class="nc">&nbsp;    public GameReplayerGUI(AppWindow aw) {</b>
+<b class="nc">&nbsp;        this.appWindow = aw;</b>
+<b class="nc">&nbsp;        this.controller = new ReplayController(this);</b>
+<b class="nc">&nbsp;        initializeUI(aw);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Initializes the user interface for the GameReplayer by setting up the layout,
+&nbsp;     * background, game display area, control panels, and file chooser.
+&nbsp;     * &lt;p&gt;
+&nbsp;     * - Sets the layout of the main panel to BorderLayout and applies a custom background color. &lt;br&gt;
+&nbsp;     * - Creates and configures the game display area, including its size, background color,
+&nbsp;     * and border styling. It also includes a label positioned at the center. &lt;br&gt;
+&nbsp;     * - Adds the game display area to the center of the main panel. &lt;br&gt;
+&nbsp;     * - Creates and adds an enhanced control panel to the bottom of the main panel. &lt;br&gt;
+&nbsp;     * - Initializes a file chooser component with a custom file filter to accept
+&nbsp;     * directories and files with a `.json` extension to load game recordings. &lt;br&gt;[
+&nbsp;     *
+&nbsp;     * @param aw the AppWindow instance that created this GameReplayer instance.
+&nbsp;     */
+&nbsp;    private void initializeUI(AppWindow aw) {
+<b class="nc">&nbsp;        setLayout(new BorderLayout());</b>
+<b class="nc">&nbsp;        setBackground(new Color(45, 45, 45));</b>
+&nbsp;
+&nbsp;        // Create game display area (1280x720)
+<b class="nc">&nbsp;        gameDisplayArea = new ReplayGamePanel(aw);</b>
+<b class="nc">&nbsp;        add(gameDisplayArea, BorderLayout.CENTER);</b>
+<b class="nc">&nbsp;        gameDisplayArea.setOpaque(false);</b>
+&nbsp;
+&nbsp;        // Create enhanced control panel
+<b class="nc">&nbsp;        JPanel controlPanel = createEnhancedControlPanel();</b>
+<b class="nc">&nbsp;        add(controlPanel, BorderLayout.SOUTH);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Creates an enhanced control panel for the GameReplayer interface, consisting
+&nbsp;     * of load section, time control, and playback control sections. The control panel is
+&nbsp;     * designed to provide playback management, time adjustment, and speed control
+&nbsp;     * features for the game replay functionality.
+&nbsp;     *
+&nbsp;     * @return a JPanel containing the enhanced control panel with modern styling.
+&nbsp;     */
+&nbsp;    private JPanel createEnhancedControlPanel() {
+<b class="nc">&nbsp;        JPanel panel = new JPanel() {</b>
+&nbsp;            // To have a transparent background without artifacting paintComponent has to be overridden
+&nbsp;            @Override
+&nbsp;            protected void paintComponent(Graphics g) {
+<b class="nc">&nbsp;                Graphics2D g2d = (Graphics2D) g.create();</b>
+<b class="nc">&nbsp;                g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);</b>
+&nbsp;
+&nbsp;                // Create semi-transparent background
+<b class="nc">&nbsp;                g2d.setColor(new Color(47, 36, 53, 150));</b>
+<b class="nc">&nbsp;                g2d.fillRoundRect(0, 0, getWidth(), getHeight(), 10, 10);</b>
+<b class="nc">&nbsp;                g2d.dispose();</b>
+&nbsp;            }
+&nbsp;        };
+<b class="nc">&nbsp;        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));</b>
+<b class="nc">&nbsp;        panel.setOpaque(false);</b>
+&nbsp;
+&nbsp;        // Time control section
+<b class="nc">&nbsp;        JPanel timePanel = createTimeControlPanel();</b>
+<b class="nc">&nbsp;        panel.add(timePanel);</b>
+<b class="nc">&nbsp;        panel.add(Box.createVerticalStrut(15));</b>
+&nbsp;
+&nbsp;        // Playback control section
+<b class="nc">&nbsp;        JPanel playbackPanel = createPlaybackControlPanel();</b>
+<b class="nc">&nbsp;        panel.add(playbackPanel);</b>
+&nbsp;
+<b class="nc">&nbsp;        return panel;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Creates a JPanel that provides time control functionality for the game replay.
+&nbsp;     * The panel includes a slider for adjusting the replay&#39;s current time and a label
+&nbsp;     * to display the current time and total duration of the replay. The slider
+&nbsp;     * synchronizes with the game replay&#39;s current time,
+&nbsp;     * updating both the label and the replay playback as the slider is adjusted.
+&nbsp;     *
+&nbsp;     * @return a JPanel containing the time control elements such as a time slider
+&nbsp;     * and a time label for managing and displaying the replay&#39;s progress.
+&nbsp;     */
+&nbsp;    private JPanel createTimeControlPanel() {
+<b class="nc">&nbsp;        JPanel timePanel = new JPanel(new BorderLayout());</b>
+<b class="nc">&nbsp;        timePanel.setOpaque(false);</b>
+&nbsp;
+&nbsp;        // Time slider with custom styling
+<b class="nc">&nbsp;        timeSlider = new JSlider(0, maxTimeMs, 0);</b>
+<b class="nc">&nbsp;        timeSlider.setOpaque(false);</b>
+<b class="nc">&nbsp;        timeSlider.setUI(new CustomSliderUI(timeSlider));</b>
+<b class="nc">&nbsp;        resetSliderListener();</b>
+&nbsp;
+&nbsp;        // Top panel for time, mode, and speed labels with fixed-width sides
+<b class="nc">&nbsp;        JPanel labelPanel = new JPanel(new BorderLayout());</b>
+<b class="nc">&nbsp;        labelPanel.setOpaque(false);</b>
+&nbsp;
+&nbsp;        // Left panel with fixed width for time label
+<b class="nc">&nbsp;        JPanel leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));</b>
+<b class="nc">&nbsp;        leftPanel.setOpaque(false);</b>
+<b class="nc">&nbsp;        leftPanel.setPreferredSize(new Dimension(250, 20));</b>
+&nbsp;
+<b class="nc">&nbsp;        timeLabel = new JLabel(&quot;Time: &quot; + formatTime(currentTimeMs / 1000) + &quot; / &quot; + formatTime(maxTimeMs / 1000));</b>
+<b class="nc">&nbsp;        timeLabel.setForeground(GameButton.COLOUR);</b>
+<b class="nc">&nbsp;        timeLabel.setFont(Futura.SIZE_14.bold());</b>
+<b class="nc">&nbsp;        leftPanel.add(timeLabel);</b>
+&nbsp;
+&nbsp;        // Right panel with fixed width for speed label
+<b class="nc">&nbsp;        JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));</b>
+<b class="nc">&nbsp;        rightPanel.setOpaque(false);</b>
+<b class="nc">&nbsp;        rightPanel.setPreferredSize(new Dimension(250, 20));</b>
+&nbsp;
+<b class="nc">&nbsp;        speedLabel = new JLabel(String.format(&quot;Speed: %.1fx&quot;, speedOptions[currentSpeedIndex]));</b>
+<b class="nc">&nbsp;        speedLabel.setForeground(GameButton.COLOUR);</b>
+<b class="nc">&nbsp;        speedLabel.setFont(Futura.SIZE_14.bold());</b>
+<b class="nc">&nbsp;        rightPanel.add(speedLabel);</b>
+&nbsp;
+&nbsp;        // Mode label in center
+<b class="nc">&nbsp;        modeLabel = new JLabel(&quot;Mode: &quot; + currentMode.toString(), SwingConstants.CENTER);</b>
+<b class="nc">&nbsp;        modeLabel.setForeground(GameButton.COLOUR);</b>
+<b class="nc">&nbsp;        modeLabel.setFont(Futura.SIZE_14.bold());</b>
+&nbsp;
+<b class="nc">&nbsp;        labelPanel.add(leftPanel, BorderLayout.WEST);</b>
+<b class="nc">&nbsp;        labelPanel.add(modeLabel, BorderLayout.CENTER);</b>
+<b class="nc">&nbsp;        labelPanel.add(rightPanel, BorderLayout.EAST);</b>
+&nbsp;
+<b class="nc">&nbsp;        timePanel.add(labelPanel, BorderLayout.NORTH);</b>
+<b class="nc">&nbsp;        timePanel.add(Box.createVerticalStrut(10), BorderLayout.CENTER);</b>
+<b class="nc">&nbsp;        timePanel.add(timeSlider, BorderLayout.SOUTH);</b>
+&nbsp;
+<b class="nc">&nbsp;        return timePanel;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Creates a modern playback control panel with speed controls on the sides and play/pause in the center.
+&nbsp;     * The layout is: Speed Down | Main menu | Previous Frame | Play/Pause/Stop | Next Frame | Switch mode | Speed Up
+&nbsp;     *
+&nbsp;     * @return a JPanel containing the playback control panel with icon-style buttons.
+&nbsp;     */
+&nbsp;    private JPanel createPlaybackControlPanel() {
+<b class="nc">&nbsp;        JPanel playbackPanel = new JPanel(new BorderLayout());</b>
+<b class="nc">&nbsp;        playbackPanel.setBorder(BorderFactory.createEmptyBorder(0, 5, 10, 5));</b>
+<b class="nc">&nbsp;        playbackPanel.setOpaque(false);</b>
+&nbsp;
+&nbsp;        // Left side panel with main menu and speed decrease
+<b class="nc">&nbsp;        JPanel leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 0));</b>
+<b class="nc">&nbsp;        leftPanel.setOpaque(false);</b>
+&nbsp;
+&nbsp;        // Speed decrease button
+<b class="nc">&nbsp;        JButton speedDecreaseButton = createIconButton(&quot;⏪&quot;, e -&gt; {</b>
+<b class="nc">&nbsp;            decreaseSpeed();</b>
+<b class="nc">&nbsp;            gameDisplayArea.setFreezeTime((int) (defaultFreezeTime / speedOptions[currentSpeedIndex]));</b>
+&nbsp;        }, &quot;Slow Down&quot;, 50, 30);
+<b class="nc">&nbsp;        leftPanel.add(speedDecreaseButton);</b>
+&nbsp;
+&nbsp;        // Button to return to recordings menu.
+<b class="nc">&nbsp;        GameButton backButton = new GameButton(&quot;Back&quot;, w -&gt; w.setScreen(Screen.REPLAY_MENU), appWindow, 140, 30, Component.CENTER_ALIGNMENT, SwingConstants.CENTER);</b>
+<b class="nc">&nbsp;        leftPanel.add(backButton);</b>
+&nbsp;
+&nbsp;        // Center panel with frame controls and play/pause
+<b class="nc">&nbsp;        JPanel centerPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 0));</b>
+<b class="nc">&nbsp;        centerPanel.setOpaque(false);</b>
+&nbsp;
+&nbsp;        // Previous frame button
+<b class="nc">&nbsp;        previousFrameButton = createIconButton(&quot;⏮&quot;, e -&gt; previousFrame(), &quot;Previous Frame&quot;, 50, 30);</b>
+<b class="nc">&nbsp;        previousFrameButton.setEnabled(false);</b>
+<b class="nc">&nbsp;        centerPanel.add(previousFrameButton);</b>
+&nbsp;
+&nbsp;        // Play/pause button
+<b class="nc">&nbsp;        playPauseButton = createIconButton(&quot;▶&quot;, e -&gt; togglePlayPause(), &quot;Play&quot;, 60, 30);</b>
+<b class="nc">&nbsp;        playPauseButton.setEnabled(true);</b>
+<b class="nc">&nbsp;        centerPanel.add(playPauseButton);</b>
+&nbsp;
+&nbsp;        // Next frame button
+<b class="nc">&nbsp;        nextFrameButton = createIconButton(&quot;⏭&quot;, e -&gt; nextFrame(), &quot;Next Frame&quot;, 50, 30);</b>
+<b class="nc">&nbsp;        nextFrameButton.setEnabled(false);</b>
+<b class="nc">&nbsp;        centerPanel.add(nextFrameButton);</b>
+&nbsp;
+&nbsp;        // Right side panel with speed increase
+<b class="nc">&nbsp;        JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));</b>
+<b class="nc">&nbsp;        rightPanel.setOpaque(false);</b>
+<b class="nc">&nbsp;        GameButton switchModeButton = new GameButton(&quot;Reset Mode&quot;, e -&gt; reloadCurrentRecording(), appWindow, 140, 30, Component.CENTER_ALIGNMENT, SwingConstants.CENTER);</b>
+<b class="nc">&nbsp;        rightPanel.add(switchModeButton);</b>
+&nbsp;
+<b class="nc">&nbsp;        JButton speedIncreaseButton = createIconButton(&quot;⏩&quot;, e -&gt; {</b>
+<b class="nc">&nbsp;            increaseSpeed();</b>
+<b class="nc">&nbsp;            gameDisplayArea.setFreezeTime((int) (defaultFreezeTime / speedOptions[currentSpeedIndex]));</b>
+&nbsp;        }, &quot;Speed Up&quot;, 50, 30);
+<b class="nc">&nbsp;        rightPanel.add(speedIncreaseButton);</b>
+&nbsp;
+<b class="nc">&nbsp;        playbackPanel.add(leftPanel, BorderLayout.WEST);</b>
+<b class="nc">&nbsp;        playbackPanel.add(centerPanel, BorderLayout.CENTER);</b>
+<b class="nc">&nbsp;        playbackPanel.add(rightPanel, BorderLayout.EAST);</b>
+&nbsp;
+<b class="nc">&nbsp;        return playbackPanel;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Creates a modern icon-style button with rounded corners and hover effects.
+&nbsp;     *
+&nbsp;     * @param icon    the icon text/symbol to display
+&nbsp;     * @param tooltip the tooltip text for the button
+&nbsp;     * @param width   the button width
+&nbsp;     * @param height  the button height
+&nbsp;     * @return a styled JButton with icon appearance
+&nbsp;     */
+&nbsp;    private GameButton createIconButton(String icon, ActionListener action, String tooltip, int width, int height) {
+<b class="nc">&nbsp;        GameButton button = new GameButton(icon, action, width, height, Component.CENTER_ALIGNMENT, SwingConstants.CENTER) {</b>
+&nbsp;            @Override
+&nbsp;            protected void paintComponent(Graphics g) {
+<b class="nc">&nbsp;                Graphics2D g2d = (Graphics2D) g.create();</b>
+<b class="nc">&nbsp;                g2d.setStroke(new BasicStroke(2));</b>
+<b class="nc">&nbsp;                super.paintComponent(g2d);</b>
+<b class="nc">&nbsp;                g2d.dispose();</b>
+&nbsp;            }
+&nbsp;        };
+<b class="nc">&nbsp;        button.setFont(new Font(&quot;Arial Unicode MS&quot;, Font.PLAIN, 16));</b>
+<b class="nc">&nbsp;        button.setToolTipText(tooltip);</b>
+&nbsp;
+<b class="nc">&nbsp;        return button;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Increases the playback speed.
+&nbsp;     */
+&nbsp;    private void increaseSpeed() {
+<b class="nc">&nbsp;        if (currentSpeedIndex &lt; speedOptions.length - 1) {</b>
+<b class="nc">&nbsp;            currentSpeedIndex++;</b>
+<b class="nc">&nbsp;            updateSpeed();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Decreases the playback speed.
+&nbsp;     */
+&nbsp;    private void decreaseSpeed() {
+<b class="nc">&nbsp;        if (currentSpeedIndex &gt; 0) {</b>
+<b class="nc">&nbsp;            currentSpeedIndex--;</b>
+<b class="nc">&nbsp;            updateSpeed();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Updates the playback speed label to display the current playback speed.
+&nbsp;     */
+&nbsp;    private void updateSpeed() {
+<b class="nc">&nbsp;        double newSpeed = speedOptions[currentSpeedIndex];</b>
+<b class="nc">&nbsp;        speedLabel.setText(String.format(&quot;Speed: %.1fx&quot;, newSpeed));</b>
+<b class="nc">&nbsp;        controller.setSpeed(newSpeed);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Steps to the previous action in the recording.
+&nbsp;     */
+&nbsp;    private void previousFrame() {
+<b class="nc">&nbsp;        if (currentRecording == null || sortedActions.isEmpty()) return;</b>
+&nbsp;
+<b class="nc">&nbsp;        setPlaybackMode(PlaybackMode.STEP_BY_STEP);</b>
+&nbsp;
+&nbsp;        // Find the previous player action with actual movement
+<b class="nc">&nbsp;        int newIndex = findPreviousPlayerAction(currentActionIndex);</b>
+<b class="nc">&nbsp;        if (newIndex != currentActionIndex) {</b>
+<b class="nc">&nbsp;            currentActionIndex = newIndex;</b>
+<b class="nc">&nbsp;            seekToActionIndex(currentActionIndex);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        gameDisplayArea.stopEnemySound();</b>
+<b class="nc">&nbsp;        updateFrameButtonStates();</b>
+&nbsp;
+&nbsp;        // Enable step-by-step mode - disable play button
+<b class="nc">&nbsp;        playPauseButton.setEnabled(false);</b>
+<b class="nc">&nbsp;        timeSlider.setEnabled(false);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Steps to the next action in the recording.
+&nbsp;     */
+&nbsp;    private void nextFrame() {
+<b class="nc">&nbsp;        if (currentRecording == null || sortedActions.isEmpty()) return;</b>
+&nbsp;
+<b class="nc">&nbsp;        setPlaybackMode(PlaybackMode.STEP_BY_STEP);</b>
+&nbsp;
+&nbsp;        // Find the next player action with actual movement
+<b class="nc">&nbsp;        int newIndex = findNextPlayerAction(currentActionIndex);</b>
+<b class="nc">&nbsp;        if (newIndex != currentActionIndex) {</b>
+<b class="nc">&nbsp;            currentActionIndex = newIndex;</b>
+<b class="nc">&nbsp;            seekToActionIndex(currentActionIndex);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        // Stop enemy sounds if we&#39;ve reached the last frame
+<b class="nc">&nbsp;        if (currentActionIndex &gt;= sortedActions.size() - 1) {</b>
+<b class="nc">&nbsp;            gameDisplayArea.stopEnemySound();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        gameDisplayArea.stopEnemySound();</b>
+<b class="nc">&nbsp;        updateFrameButtonStates();</b>
+&nbsp;
+&nbsp;        // Enable step-by-step mode - disable play button
+<b class="nc">&nbsp;        playPauseButton.setEnabled(false);</b>
+<b class="nc">&nbsp;        timeSlider.setEnabled(false);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Seeks to a specific action index with millisecond precision.
+&nbsp;     *
+&nbsp;     * @param actionIndex The index of the action to seek to (-1 for beginning)
+&nbsp;     */
+&nbsp;    private void seekToActionIndex(int actionIndex) {
+<b class="nc">&nbsp;        if (currentRecording == null) return;</b>
+&nbsp;
+<b class="nc">&nbsp;        isSeekingFrame = true;</b>
+&nbsp;
+&nbsp;        // Reset to base state
+<b class="nc">&nbsp;        gameDisplayArea.resetToState(currentRecording.baseState());</b>
+<b class="nc">&nbsp;        gameDisplayArea.setFreezeTime(0);</b>
+&nbsp;
+<b class="nc">&nbsp;        currentRecording.setSeeking(true);</b>
+&nbsp;
+&nbsp;        // Determine target time
+<b class="nc">&nbsp;        int targetMs = actionIndex &gt;= 0 &amp;&amp; actionIndex &lt; sortedActions.size() ?</b>
+<b class="nc">&nbsp;                sortedActions.get(actionIndex).millisecond() : 0;</b>
+&nbsp;
+&nbsp;        // Process all actions up to target time using recorded snapshots
+<b class="nc">&nbsp;        for (int ms = 0; ms &lt;= targetMs; ms += 16) { // Process in ~60 FPS increments</b>
+&nbsp;            // Execute all actions at this specific millisecond, but only up to target index
+<b class="nc">&nbsp;            int finalMs = ms;</b>
+<b class="nc">&nbsp;            sortedActions.stream()</b>
+<b class="nc">&nbsp;                    .filter(action -&gt; action.millisecond() == finalMs)</b>
+<b class="nc">&nbsp;                    .limit(actionIndex &gt;= 0 ? actionIndex + 1 : 0)</b>
+<b class="nc">&nbsp;                    .forEach(action -&gt; {</b>
+<b class="nc">&nbsp;                        if (action.isPlayerAction() &amp;&amp; !action.direction().isEmpty()) {</b>
+<b class="nc">&nbsp;                            gameDisplayArea.manualMove(action.direction());</b>
+<b class="nc">&nbsp;                            gameDisplayArea.unFreeze();</b>
+<b class="nc">&nbsp;                        } else if (action.isEnemySnapshot()) {</b>
+<b class="nc">&nbsp;                            gameDisplayArea.restoreEnemyPositions(action.enemyPositions());</b>
+&nbsp;                        }
+&nbsp;                    });
+&nbsp;        }
+<b class="nc">&nbsp;        currentRecording.setSeeking(false);</b>
+&nbsp;
+&nbsp;        // Update time display
+<b class="nc">&nbsp;        int currentSeconds = targetMs / 1000;</b>
+<b class="nc">&nbsp;        setCurrentTimeDirectly(targetMs);</b>
+&nbsp;
+&nbsp;        // Update the side panel timer to match the current time
+<b class="nc">&nbsp;        gameDisplayArea.sidePanel().updateTime(startTime - currentSeconds);</b>
+<b class="nc">&nbsp;        gameDisplayArea.sidePanel().setLevelLabel(displayLevel);</b>
+&nbsp;
+<b class="nc">&nbsp;        isSeekingFrame = false;</b>
+&nbsp;
+&nbsp;        // Handle freeze state properly
+<b class="nc">&nbsp;        if (isPlaying) {</b>
+<b class="nc">&nbsp;            gameDisplayArea.setFreezeTime((int) (defaultFreezeTime / speedOptions[currentSpeedIndex]));</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sets the current time directly in milliseconds.
+&nbsp;     *
+&nbsp;     * @param timeMs the new current time in milliseconds to set.
+&nbsp;     */
+&nbsp;    private void setCurrentTimeDirectly(int timeMs) {
+<b class="nc">&nbsp;        this.currentTimeMs = Math.max(0, Math.min(timeMs, maxTimeMs));</b>
+&nbsp;        // Update slider without triggering change listener
+<b class="nc">&nbsp;        timeSlider.removeChangeListener(timeSlider.getChangeListeners()[0]);</b>
+<b class="nc">&nbsp;        timeSlider.setValue(currentTimeMs);</b>
+&nbsp;        // Re-add the change listener
+<b class="nc">&nbsp;        resetSliderListener();</b>
+<b class="nc">&nbsp;        updateTimeLabel();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Reloads the current recording to reset playback mode and state.
+&nbsp;     */
+&nbsp;    private void resetSliderListener() {
+<b class="nc">&nbsp;        timeSlider.addChangeListener(e -&gt; {</b>
+<b class="nc">&nbsp;            if (!isSeekingFrame) {</b>
+<b class="nc">&nbsp;                setPlaybackMode(PlaybackMode.AUTOMATIC);</b>
+&nbsp;
+&nbsp;                // Enable/disable appropriate UI elements
+<b class="nc">&nbsp;                playPauseButton.setEnabled(true);</b>
+<b class="nc">&nbsp;                previousFrameButton.setEnabled(false);</b>
+<b class="nc">&nbsp;                nextFrameButton.setEnabled(false);</b>
+<b class="nc">&nbsp;                timeSlider.setEnabled(true);</b>
+&nbsp;
+<b class="nc">&nbsp;                currentTimeMs = timeSlider.getValue();</b>
+<b class="nc">&nbsp;                updateTimeLabel();</b>
+<b class="nc">&nbsp;                controller.seekTo(currentTimeMs);</b>
+<b class="nc">&nbsp;                syncActionIndexWithTime(currentTimeMs);</b>
+&nbsp;            }
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Updates the enabled state of frame navigation buttons based on playback state.
+&nbsp;     */
+&nbsp;    private void updateFrameButtonStates() {
+<b class="nc">&nbsp;        boolean hasRecording = currentRecording != null &amp;&amp; !sortedActions.isEmpty();</b>
+<b class="nc">&nbsp;        boolean enableFrameButtons = !isPlaying &amp;&amp; hasRecording;</b>
+&nbsp;
+&nbsp;        // Check if there are previous/next player actions available
+<b class="nc">&nbsp;        boolean hasPreviousPlayerAction = enableFrameButtons &amp;&amp; findPreviousPlayerAction(currentActionIndex) != currentActionIndex;</b>
+<b class="nc">&nbsp;        boolean hasNextPlayerAction = enableFrameButtons &amp;&amp; findNextPlayerAction(currentActionIndex) != currentActionIndex;</b>
+&nbsp;
+<b class="nc">&nbsp;        previousFrameButton.setEnabled(hasPreviousPlayerAction);</b>
+<b class="nc">&nbsp;        nextFrameButton.setEnabled(hasNextPlayerAction);</b>
+&nbsp;
+&nbsp;        // Disable play button when using step-by-step controls
+<b class="nc">&nbsp;        playPauseButton.setEnabled(hasRecording &amp;&amp; (!enableFrameButtons || (currentActionIndex == -1 &amp;&amp; !isPlaying)));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Loads a game recording and sets up playback.
+&nbsp;     *
+&nbsp;     * @param filename the path to the JSON file containing the game recording
+&nbsp;     * @return the loaded Recorder instance representing the game recording being replayed.
+&nbsp;     */
+&nbsp;    public Recorder loadRecording(String filename) {
+<b class="nc">&nbsp;        if (filename == null) throw new IllegalArgumentException(&quot;Filename cannot be null&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        this.currentRecordingFilename = filename;</b>
+&nbsp;
+&nbsp;        try {
+<b class="nc">&nbsp;            filename = &quot;src/main/resources/recordings/&quot; + filename;</b>
+&nbsp;            // Read the JSON file
+<b class="nc">&nbsp;            Gson gson = new Gson();</b>
+<b class="nc">&nbsp;            currentRecording = gson.fromJson(new FileReader(filename), Recorder.class);</b>
+&nbsp;
+&nbsp;            // Set the maximum time based on the actions in the recording
+<b class="nc">&nbsp;            if (!currentRecording.actions().isEmpty()) {</b>
+<b class="nc">&nbsp;                maxTimeMs = currentRecording.actions().getLast().millisecond();</b>
+<b class="nc">&nbsp;                startTime = currentRecording.timeLeft();</b>
+<b class="nc">&nbsp;                displayLevel = currentRecording.level();</b>
+&nbsp;                // Create a sorted copy of actions for step-by-step
+<b class="nc">&nbsp;                sortedActions = new ArrayList&lt;&gt;(currentRecording.actions());</b>
+<b class="nc">&nbsp;                sortedActions.sort(Comparator.comparingInt(Action::millisecond));</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                maxTimeMs = 0; // Default if no actions</b>
+<b class="nc">&nbsp;                sortedActions.clear();</b>
+&nbsp;            }
+&nbsp;
+&nbsp;            // Reset the current action index to the beginning
+<b class="nc">&nbsp;            currentActionIndex = -1;</b>
+&nbsp;
+&nbsp;            // Reset playback mode to NOT_SELECTED
+<b class="nc">&nbsp;            setPlaybackMode(PlaybackMode.NOT_SELECTED);</b>
+&nbsp;
+&nbsp;            // Update UI components
+<b class="nc">&nbsp;            timeSlider.setMaximum(maxTimeMs);</b>
+<b class="nc">&nbsp;            playPauseButton.setEnabled(true);</b>
+<b class="nc">&nbsp;            updateTimeLabel();</b>
+<b class="nc">&nbsp;            updateFrameButtonStates();</b>
+&nbsp;
+&nbsp;            // Force immediate UI update
+<b class="nc">&nbsp;            SwingUtilities.invokeLater(() -&gt; {</b>
+<b class="nc">&nbsp;                gameDisplayArea.sidePanel().updateTime(startTime);</b>
+<b class="nc">&nbsp;                gameDisplayArea.sidePanel().setLevelLabel(displayLevel);</b>
+<b class="nc">&nbsp;                gameDisplayArea.repaint();</b>
+&nbsp;            });
+&nbsp;
+&nbsp;            // Reset to stopped state
+<b class="nc">&nbsp;            stop();</b>
+&nbsp;
+<b class="nc">&nbsp;            return currentRecording;</b>
+&nbsp;
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            throw new RuntimeException(&quot;Failed to load recording: &quot; + e.getMessage(), e);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sets up the game display area for a new game recording.
+&nbsp;     *
+&nbsp;     * @param level The level of the game recording.
+&nbsp;     * @param time  The time limit for the game recording in seconds.
+&nbsp;     */
+&nbsp;    public void setUp(int level, int time) {
+<b class="nc">&nbsp;        gameDisplayArea.setUp(level, time);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the start time of the game replay in seconds.
+&nbsp;     *
+&nbsp;     * @return the current time of the game replay
+&nbsp;     */
+&nbsp;    public int startTime() {
+<b class="nc">&nbsp;        return startTime;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks if the game replay is currently playing.
+&nbsp;     *
+&nbsp;     * @return true if the game replay is currently playing, false otherwise.
+&nbsp;     */
+&nbsp;    public boolean isPlaying() {
+<b class="nc">&nbsp;        return isPlaying;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the current Recorder instance representing the game recording being replayed.
+&nbsp;     *
+&nbsp;     * @return the current Recorder instance representing the game recording being replayed.
+&nbsp;     */
+&nbsp;    public Recorder currentRecording() {
+<b class="nc">&nbsp;        return currentRecording;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the ReplayGamePanel instance representing the game display area.
+&nbsp;     *
+&nbsp;     * @return the ReplayGamePanel instance representing the game display area.
+&nbsp;     */
+&nbsp;    public ReplayGamePanel gameDisplayArea() {
+<b class="nc">&nbsp;        return gameDisplayArea;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Freezes the game display area and stops any enemy sound effects.
+&nbsp;     */
+&nbsp;    public void freezeSound() {
+<b class="nc">&nbsp;        gameDisplayArea.stopEnemySound();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sets the current time of the game replay in milliseconds.
+&nbsp;     *
+&nbsp;     * @param timeMs the new current time of the game replay
+&nbsp;     */
+&nbsp;    public void setCurrentTime(int timeMs) {
+<b class="nc">&nbsp;        this.currentTimeMs = Math.max(0, Math.min(timeMs, maxTimeMs));</b>
+<b class="nc">&nbsp;        timeSlider.setValue(currentTimeMs);</b>
+<b class="nc">&nbsp;        updateTimeLabel();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Checks if the game replay is currently seeking to a specific time or action.
+&nbsp;     *
+&nbsp;     * @return whether the game replay is currently seeking to a specific time or action.
+&nbsp;     */
+&nbsp;    public boolean isSeeking() {
+<b class="nc">&nbsp;        if (currentRecording == null) return false;</b>
+<b class="nc">&nbsp;        return currentRecording.isSeeking();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Updates the time label to display current time in seconds.
+&nbsp;     */
+&nbsp;    private void updateTimeLabel() {
+<b class="nc">&nbsp;        timeLabel.setText(&quot;Time: &quot; + formatTime(currentTimeMs / 1000) + &quot; / &quot; + formatTime(maxTimeMs / 1000));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Formats a time in seconds into a string representation of hours, minutes, and seconds.
+&nbsp;     *
+&nbsp;     * @param totalSeconds the total number of seconds to format
+&nbsp;     * @return String representation of the time in the format HH:MM:SS
+&nbsp;     */
+&nbsp;    private String formatTime(int totalSeconds) {
+<b class="nc">&nbsp;        int hours = totalSeconds / 3600;</b>
+<b class="nc">&nbsp;        int minutes = (totalSeconds % 3600) / 60;</b>
+<b class="nc">&nbsp;        int seconds = totalSeconds % 60;</b>
+<b class="nc">&nbsp;        return String.format(&quot;%02d:%02d:%02d&quot;, hours, minutes, seconds);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Toggles the playback state between play and pause.
+&nbsp;     */
+&nbsp;    public void togglePlayPause() {
+<b class="nc">&nbsp;        if (isPlaying) {</b>
+<b class="nc">&nbsp;            pause();</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            play();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Starts the playback of the game replay.
+&nbsp;     */
+&nbsp;    private void play() {
+<b class="nc">&nbsp;        setPlaybackMode(PlaybackMode.AUTOMATIC);</b>
+<b class="nc">&nbsp;        isPlaying = true;</b>
+<b class="nc">&nbsp;        timeSlider.setEnabled(false);</b>
+<b class="nc">&nbsp;        playPauseButton.setText(&quot;⏸&quot;);</b>
+<b class="nc">&nbsp;        playPauseButton.setToolTipText(&quot;Pause&quot;);</b>
+<b class="nc">&nbsp;        gameDisplayArea.resumeFreezeTimer();</b>
+&nbsp;        // Disable frame navigation buttons during playback
+<b class="nc">&nbsp;        previousFrameButton.setEnabled(false);</b>
+<b class="nc">&nbsp;        nextFrameButton.setEnabled(false);</b>
+&nbsp;
+<b class="nc">&nbsp;        controller.seekTo(currentTimeMs);</b>
+<b class="nc">&nbsp;        controller.play();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Pauses the playback of the game replay.
+&nbsp;     */
+&nbsp;    private void pause() {
+<b class="nc">&nbsp;        isPlaying = false;</b>
+<b class="nc">&nbsp;        timeSlider.setEnabled(true);</b>
+<b class="nc">&nbsp;        playPauseButton.setText(&quot;▶&quot;);</b>
+<b class="nc">&nbsp;        playPauseButton.setToolTipText(&quot;Play&quot;);</b>
+<b class="nc">&nbsp;        gameDisplayArea.stopEnemySound();</b>
+<b class="nc">&nbsp;        gameDisplayArea.pauseFreezeTimer();</b>
+<b class="nc">&nbsp;        controller.pause();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Stops playback and resets to beginning.
+&nbsp;     */
+&nbsp;    public void stop() {
+<b class="nc">&nbsp;        isPlaying = false;</b>
+<b class="nc">&nbsp;        currentTimeMs = 0;</b>
+<b class="nc">&nbsp;        currentSpeedIndex = 1;</b>
+<b class="nc">&nbsp;        timeSlider.setValue(0);</b>
+<b class="nc">&nbsp;        timeSlider.setEnabled(true);</b>
+<b class="nc">&nbsp;        playPauseButton.setText(&quot;▶&quot;);</b>
+<b class="nc">&nbsp;        playPauseButton.setToolTipText(&quot;Play&quot;);</b>
+<b class="nc">&nbsp;        gameDisplayArea.setFreezeTime(defaultFreezeTime);</b>
+<b class="nc">&nbsp;        gameDisplayArea.stopEnemySound();</b>
+<b class="nc">&nbsp;        currentActionIndex = -1;</b>
+<b class="nc">&nbsp;        setPlaybackMode(PlaybackMode.NOT_SELECTED);</b>
+<b class="nc">&nbsp;        updateTimeLabel();</b>
+<b class="nc">&nbsp;        updateFrameButtonStates();</b>
+<b class="nc">&nbsp;        controller.stop();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Synchronizes the current action index with the given millisecond position.
+&nbsp;     *
+&nbsp;     * @param targetMs the millisecond position to sync the current action index to.
+&nbsp;     */
+&nbsp;    public void syncActionIndexWithTime(int targetMs) {
+<b class="nc">&nbsp;        if (sortedActions.isEmpty()) {</b>
+<b class="nc">&nbsp;            currentActionIndex = -1;</b>
+&nbsp;            return;
+&nbsp;        }
+&nbsp;
+&nbsp;        // Find the last action that occurs at or before the target millisecond
+<b class="nc">&nbsp;        currentActionIndex = -1;</b>
+<b class="nc">&nbsp;        for (int i = 0; i &lt; sortedActions.size(); i++) {</b>
+<b class="nc">&nbsp;            if (sortedActions.get(i).millisecond() &lt;= targetMs) {</b>
+<b class="nc">&nbsp;                currentActionIndex = i;</b>
+&nbsp;            } else {
+&nbsp;                break;
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Reloads the current recording to reset the playback state and allow switching between modes.
+&nbsp;     */
+&nbsp;    private void reloadCurrentRecording() {
+<b class="nc">&nbsp;        if (currentRecordingFilename != null) {</b>
+&nbsp;            // Stop current playback
+<b class="nc">&nbsp;            stop();</b>
+&nbsp;
+&nbsp;            // Reload the recording
+<b class="nc">&nbsp;            loadRecording(currentRecordingFilename);</b>
+&nbsp;
+&nbsp;            // Reset to initial state
+<b class="nc">&nbsp;            gameDisplayArea.resetToState(currentRecording.baseState());</b>
+<b class="nc">&nbsp;            gameDisplayArea.sidePanel().updateTime(startTime);</b>
+<b class="nc">&nbsp;            gameDisplayArea.sidePanel().setLevelLabel(displayLevel);</b>
+<b class="nc">&nbsp;            gameDisplayArea.stopEnemySound();</b>
+<b class="nc">&nbsp;            gameDisplayArea.repaint();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Sets the current playback mode and updates the mode label.
+&nbsp;     *
+&nbsp;     * @param mode the new playback mode to set
+&nbsp;     */
+&nbsp;    private void setPlaybackMode(PlaybackMode mode) {
+<b class="nc">&nbsp;        this.currentMode = mode;</b>
+<b class="nc">&nbsp;        if (modeLabel != null) {</b>
+<b class="nc">&nbsp;            modeLabel.setText(&quot;Mode: &quot; + mode.toString());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Finds the index of the previous player action with actual movement.
+&nbsp;     *
+&nbsp;     * @param fromIndex the current action index to search backwards from
+&nbsp;     * @return the index of the previous player action, or the current index if none found
+&nbsp;     */
+&nbsp;    private int findPreviousPlayerAction(int fromIndex) {
+<b class="nc">&nbsp;        for (int i = fromIndex - 1; i &gt;= 0; i--) {</b>
+<b class="nc">&nbsp;            Action action = sortedActions.get(i);</b>
+<b class="nc">&nbsp;            if (action.isPlayerAction() &amp;&amp; !action.direction().isEmpty()) {</b>
+<b class="nc">&nbsp;                return i;</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;        // If no previous player action found, return -1 to go to beginning
+<b class="nc">&nbsp;        return fromIndex &gt; 0 ? -1 : fromIndex;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Finds the index of the next player action with actual movement.
+&nbsp;     *
+&nbsp;     * @param fromIndex the current action index to search forwards from
+&nbsp;     * @return the index of the next player action, or the current index if none found
+&nbsp;     */
+&nbsp;    private int findNextPlayerAction(int fromIndex) {
+<b class="nc">&nbsp;        for (int i = fromIndex + 1; i &lt; sortedActions.size(); i++) {</b>
+<b class="nc">&nbsp;            Action action = sortedActions.get(i);</b>
+<b class="nc">&nbsp;            if (action.isPlayerAction() &amp;&amp; !action.direction().isEmpty()) {</b>
+<b class="nc">&nbsp;                return i;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return fromIndex; // No next player action found</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:13</div>
+</div>
+</body>
+</html>

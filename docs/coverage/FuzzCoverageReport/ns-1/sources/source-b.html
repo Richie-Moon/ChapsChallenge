@@ -1,0 +1,271 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > InventoryPanel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.app</a>
+</div>
+
+<h1>Coverage Summary for Class: InventoryPanel (nz.ac.wgtn.swen225.lc.app)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">InventoryPanel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (15/15)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">InventoryPanel$InventorySlot</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (10/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (22/22)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.app;
+&nbsp;
+&nbsp;import nz.ac.wgtn.swen225.lc.renderer.ImageUtils;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;import java.util.List;
+&nbsp;import java.util.stream.IntStream;
+&nbsp;
+&nbsp;import nz.ac.wgtn.swen225.lc.domain.Color;
+&nbsp;
+&nbsp;/**
+&nbsp; * Panel displaying the player&#39;s inventory of keys in a 2x4 grid.
+&nbsp; *
+&nbsp; * @author Damon Sue, 300666842
+&nbsp; */
+&nbsp;public class InventoryPanel extends JPanel {
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Number of rows in the inventory grid.
+&nbsp;     */
+&nbsp;    public static final int ROWS = 2;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Number of columns in the inventory grid.
+&nbsp;     */
+&nbsp;    public static final int COLS = 4;
+&nbsp;
+&nbsp;    // Create a ROWS x COLS array of empty inventory slots
+<b class="fc">&nbsp;    private final InventorySlot[] inventorySlots = IntStream.range(0, ROWS * COLS)</b>
+<b class="fc">&nbsp;            .mapToObj(i -&gt; InventorySlot.createEmptySlot())</b>
+<b class="fc">&nbsp;            .toArray(InventorySlot[]::new);</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * A single slot in the inventory grid.
+&nbsp;     *
+&nbsp;     * @author Damon Sue, 300666842
+&nbsp;     */
+&nbsp;    private static class InventorySlot extends JLabel {
+&nbsp;
+&nbsp;        private static final int SIZE = 60;
+&nbsp;
+&nbsp;        /**
+&nbsp;         * Create a new inventory slot with the given image.
+&nbsp;         *
+&nbsp;         * @param image the image to display in the slot
+&nbsp;         */
+&nbsp;        private InventorySlot(Image image) {
+<b class="fc">&nbsp;            super(new ImageIcon(image));</b>
+<b class="fc">&nbsp;            setPreferredSize(new Dimension(SIZE, SIZE));</b>
+<b class="fc">&nbsp;            setBackground(new java.awt.Color(200, 200, 200));</b>
+<b class="fc">&nbsp;            setBorder(BorderFactory.createLineBorder(new java.awt.Color(48, 54, 84), 2));</b>
+<b class="fc">&nbsp;            setOpaque(true);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        /**
+&nbsp;         * Create an empty inventory slot.
+&nbsp;         *
+&nbsp;         * @return an empty inventory slot
+&nbsp;         */
+&nbsp;        public static InventorySlot createEmptySlot() {
+<b class="fc">&nbsp;            return new InventorySlot(ImageUtils.icon(&quot;metal_floor&quot;, SIZE, SIZE).getImage());</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        /**
+&nbsp;         * Set the slot to display a key of the given colour, or empty if colour is null.
+&nbsp;         *
+&nbsp;         * @param colour the colour of the key to display, or null for empty
+&nbsp;         */
+&nbsp;        public void setSlot(String colour) {
+<b class="fc">&nbsp;            super.setIcon(ImageUtils.icon(colour != null ? colour + &quot;_key&quot; : &quot;metal_floor&quot;, SIZE, SIZE));</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Create a new inventory panel.
+&nbsp;     */
+<b class="fc">&nbsp;    public InventoryPanel() {</b>
+<b class="fc">&nbsp;        setLayout(null);</b>
+<b class="fc">&nbsp;        setOpaque(false);</b>
+<b class="fc">&nbsp;        setPreferredSize(new Dimension(240, 140));</b>
+&nbsp;
+&nbsp;        // Add the inventory slots to the panel in a grid layout
+<b class="fc">&nbsp;        for (int row = 0; row &lt; ROWS; row++) {</b>
+<b class="fc">&nbsp;            for (int col = 0; col &lt; COLS; col++) {</b>
+<b class="fc">&nbsp;                InventorySlot slot = inventorySlots[COLS * row + col];</b>
+<b class="fc">&nbsp;                slot.setBounds(</b>
+&nbsp;                        30 + col * InventorySlot.SIZE,
+&nbsp;                        row * InventorySlot.SIZE,
+&nbsp;                        InventorySlot.SIZE,
+&nbsp;                        InventorySlot.SIZE
+&nbsp;                );
+<b class="fc">&nbsp;                add(slot);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Update the inventory view to display the given list of key colours.
+&nbsp;     *
+&nbsp;     * @param colours the list of key colours to display
+&nbsp;     */
+&nbsp;    public void updateInventoryView(List&lt;Color&gt; colours) {
+<b class="fc">&nbsp;        for (int i = 0; i &lt; inventorySlots.length; i++) {</b>
+<b class="fc">&nbsp;            String colour = i &lt; colours.size() ? colours.get(i).toString().toLowerCase() : null;</b>
+<b class="fc">&nbsp;            inventorySlots[i].setSlot(colour);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:19</div>
+</div>
+</body>
+</html>

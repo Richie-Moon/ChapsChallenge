@@ -1,0 +1,242 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > BeforeShow</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.app</a>
+</div>
+
+<h1>Coverage Summary for Class: BeforeShow (nz.ac.wgtn.swen225.lc.app)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+</tr>
+<tr>
+  <td class="name">BeforeShow</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.app;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;
+&nbsp;import nz.ac.wgtn.swen225.lc.domain.Maze;
+&nbsp;import nz.ac.wgtn.swen225.lc.persistency.GameLoader;
+&nbsp;import nz.ac.wgtn.swen225.lc.persistency.SaveInfo;
+&nbsp;import nz.ac.wgtn.swen225.lc.recorder.GameReplayerGUI;
+&nbsp;import nz.ac.wgtn.swen225.lc.recorder.Recorder;
+&nbsp;
+&nbsp;/**
+&nbsp; * Factory interface for creating panels.
+&nbsp; *
+&nbsp; * @author Damon Sue, 300666842
+&nbsp; */
+&nbsp;@FunctionalInterface
+&nbsp;interface PanelFactory {
+&nbsp;    /**
+&nbsp;     * Create a new panel for the given application window.
+&nbsp;     *
+&nbsp;     * @param window the application window
+&nbsp;     * @return the created panel
+&nbsp;     */
+&nbsp;    JPanel create(AppWindow window);
+&nbsp;}
+&nbsp;
+&nbsp;/**
+&nbsp; * Functional interface for setting up actions before showing a screen.
+&nbsp; *
+&nbsp; * @author Damon Sue, 300666842
+&nbsp; */
+&nbsp;@FunctionalInterface
+&nbsp;interface BeforeShow {
+&nbsp;    /**
+&nbsp;     * Set up actions before showing the screen.
+&nbsp;     *
+&nbsp;     * @param window the application window
+&nbsp;     */
+&nbsp;    void setUp(AppWindow window);
+&nbsp;}
+&nbsp;
+&nbsp;/**
+&nbsp; * Enum representing different screens in the application.
+&nbsp; *
+&nbsp; * @author Damon Sue, 300666842
+&nbsp; */
+&nbsp;public enum Screen implements BeforeShow {
+&nbsp;    /**
+&nbsp;     * The screen for the main menu
+&nbsp;     */
+&nbsp;    MAIN_MENU(MainMenuPanel::new) {
+&nbsp;        /**
+&nbsp;         * Set up the main menu by refreshing the level selector.
+&nbsp;         * @param window the application window
+&nbsp;         */
+&nbsp;        @Override
+&nbsp;        public void setUp(AppWindow window) {
+&nbsp;            MainMenuPanel mainMenu = (MainMenuPanel) getPanel(window);
+&nbsp;            mainMenu.refreshLevelSelector();
+&nbsp;            mainMenu.refreshResumeButton();
+&nbsp;        }
+&nbsp;    },
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The screen for the key rebinding menu
+&nbsp;     */
+&nbsp;    REBIND_MENU(RebindPanel::new),
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The screen for the load game menu
+&nbsp;     */
+&nbsp;    LOAD_MENU(LoadSelectionMenu::new) {
+&nbsp;        /**
+&nbsp;         * Set up the load menu by refreshing the slot data.
+&nbsp;         * @param window the application window
+&nbsp;         */
+&nbsp;        @Override
+&nbsp;        public void setUp(AppWindow window) {
+&nbsp;            JPanel panel = getPanel(window);
+&nbsp;            if (panel instanceof LoadSelectionMenu loadMenu) {
+&nbsp;                loadMenu.refreshSlots();
+&nbsp;            }
+&nbsp;        }
+&nbsp;    },
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The screen for playing the game
+&nbsp;     */
+&nbsp;    GAME_PANEL(GamePanel::new) {
+&nbsp;        /**
+&nbsp;         * Set up the game panel by refreshing key bindings.
+&nbsp;         * @param window the application window
+&nbsp;         */
+&nbsp;        @Override
+&nbsp;        public void setUp(AppWindow window) {
+&nbsp;            JPanel panel = getPanel(window);
+&nbsp;            if (panel instanceof GamePanel gp) {
+&nbsp;                Maze.clearBoard();
+&nbsp;                SaveInfo saveInfo = gp.loadLevel(window.getLevelFilename());
+&nbsp;                gp.setUp(window.getLevel(), window.getStartTime());
+&nbsp;                Recorder.of(saveInfo, window.getLevel(), window.getStartTime());
+&nbsp;            }
+&nbsp;        }
+&nbsp;    },
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The screen for the replay selection menu
+&nbsp;     */
+&nbsp;    REPLAY_MENU(ReplaySelectionMenu::new) {
+&nbsp;        /**
+&nbsp;         * Set up the replay menu by refreshing the slot data.
+&nbsp;         * @param window the application window
+&nbsp;         */
+&nbsp;        @Override
+&nbsp;        public void setUp(AppWindow window) {
+&nbsp;            JPanel panel = getPanel(window);
+&nbsp;            if (panel instanceof ReplaySelectionMenu replayMenu) {
+&nbsp;                replayMenu.refreshSlots();
+&nbsp;            }
+&nbsp;        }
+&nbsp;    },
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The screen for replaying a game
+&nbsp;     */
+&nbsp;    GAME_REPLAYER(GameReplayerGUI::new) {
+&nbsp;        @Override
+&nbsp;        public void setUp(AppWindow window) {
+&nbsp;            JPanel panel = getPanel(window);
+&nbsp;            if (panel instanceof GameReplayerGUI replayer) {
+&nbsp;                Recorder recorder = replayer.loadRecording(window.getRecordingFilename());
+&nbsp;                Maze.clearBoard();
+&nbsp;                GameLoader.createObjects(recorder.baseState());
+&nbsp;                replayer.setUp(window.getLevel(), 60);
+&nbsp;            }
+&nbsp;        }
+&nbsp;    };
+&nbsp;
+&nbsp;    private final PanelFactory factory;
+&nbsp;    private JPanel cachedPanel;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor for Screen enum.
+&nbsp;     *
+&nbsp;     * @param factory the factory to create the panel
+&nbsp;     */
+&nbsp;    Screen(PanelFactory factory) {
+&nbsp;        this.factory = factory;
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get the cached panel associated with this screen.
+&nbsp;     *
+&nbsp;     * @param window the application window
+&nbsp;     * @return the panel for this screen
+&nbsp;     */
+&nbsp;    public JPanel getPanel(AppWindow window) {
+&nbsp;        if (cachedPanel == null) {
+&nbsp;            cachedPanel = factory.create(window);
+&nbsp;            cachedPanel.setOpaque(false);
+&nbsp;        }
+&nbsp;        return cachedPanel;
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set up actions before showing this screen.
+&nbsp;     * Default implementation does nothing.
+&nbsp;     *
+&nbsp;     * @param window the application window
+&nbsp;     */
+&nbsp;    @Override
+&nbsp;    public void setUp(AppWindow window) {
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:13</div>
+</div>
+</body>
+</html>

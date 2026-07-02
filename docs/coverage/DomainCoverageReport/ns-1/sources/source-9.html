@@ -1,0 +1,236 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > HelpOverlay</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.app</a>
+</div>
+
+<h1>Coverage Summary for Class: HelpOverlay (nz.ac.wgtn.swen225.lc.app)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">HelpOverlay</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/38)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.app;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;
+&nbsp;/**
+&nbsp; * Overlay panel displayed when the help screen is activated.
+&nbsp; *
+&nbsp; * @author Damon Sue, 300666842
+&nbsp; */
+&nbsp;public class HelpOverlay extends PauseOverlay {
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Create a new help overlay for the given application window.
+&nbsp;     *
+&nbsp;     * @param window The application window.
+&nbsp;     */
+&nbsp;    public HelpOverlay(AppWindow window) {
+<b class="nc">&nbsp;        super(window);</b>
+&nbsp;
+<b class="nc">&nbsp;        removeAll();</b>
+<b class="nc">&nbsp;        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));</b>
+<b class="nc">&nbsp;        add(createHeader());</b>
+<b class="nc">&nbsp;        add(Box.createVerticalStrut(20));</b>
+<b class="nc">&nbsp;        add(createHelpText());</b>
+<b class="nc">&nbsp;        add(Box.createVerticalStrut(40));</b>
+<b class="nc">&nbsp;        add(createCloseButton());</b>
+<b class="nc">&nbsp;        add(Box.createVerticalStrut(20));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Create the header panel with title.
+&nbsp;     * @return The header panel.
+&nbsp;     */
+&nbsp;    private JPanel createHeader() {
+<b class="nc">&nbsp;        JPanel header = new JPanel();</b>
+<b class="nc">&nbsp;        header.setOpaque(false);</b>
+<b class="nc">&nbsp;        header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));</b>
+<b class="nc">&nbsp;        header.setBorder(BorderFactory.createEmptyBorder(40, 0, 20, 0));</b>
+&nbsp;
+<b class="nc">&nbsp;        JLabel title = new JLabel(&quot;Game Rules&quot;);</b>
+<b class="nc">&nbsp;        title.setAlignmentX(Component.CENTER_ALIGNMENT);</b>
+<b class="nc">&nbsp;        title.setFont(Futura.SIZE_32.bold());</b>
+<b class="nc">&nbsp;        title.setForeground(GameButton.COLOUR);</b>
+&nbsp;
+<b class="nc">&nbsp;        header.add(title);</b>
+&nbsp;
+<b class="nc">&nbsp;        return header;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Create the help text area.
+&nbsp;     * @return The help text area.
+&nbsp;     */
+&nbsp;    private JScrollPane createHelpText() {
+<b class="nc">&nbsp;        String helpText = &quot;&quot;&quot;</b>
+&nbsp;    &lt;html&gt;
+&nbsp;    &lt;body style=&#39;font-family: Arial; color: white; padding: 20px; text-align: center; line-height: 1.6; max-width: 800px; margin: 0 auto;&#39;&gt;
+&nbsp;    
+&nbsp;    &lt;h3 style=&#39;color: #FFD700; margin-top: 25px;&#39;&gt;Objective&lt;/h3&gt;
+&nbsp;    &lt;p&gt;Navigate through the maze, collect all treasures, and reach the exit before the timer runs out.&lt;/p&gt;
+&nbsp;
+&nbsp;    &lt;h3 style=&#39;color: #FFD700; margin-top: 25px;&#39;&gt;Game Elements&lt;/h3&gt;
+&nbsp;    &lt;p&gt;&lt;b&gt;Chap:&lt;/b&gt; The astronaut you control through the maze&lt;br&gt;
+&nbsp;    &lt;b&gt;Treasures:&lt;/b&gt; Collectibles scattered throughout the level. All must be gathered to progress&lt;br&gt;
+&nbsp;    &lt;b&gt;Key Cards:&lt;/b&gt; Available in red, blue, and green. Each opens the corresponding coloured door&lt;br&gt;
+&nbsp;    &lt;b&gt;Locked Doors:&lt;/b&gt; Colour-coded barriers. Walking into one with the matching key card opens it permanently&lt;br&gt;
+&nbsp;    &lt;b&gt;Exit Lock:&lt;/b&gt; A barrier blocking access to the exit. Becomes passable once all treasures are collected&lt;br&gt;
+&nbsp;    &lt;b&gt;Exit:&lt;/b&gt; The goal tile. Reaching it completes the current level&lt;br&gt;
+&nbsp;    &lt;b&gt;Enemies:&lt;/b&gt; Moving entities that patrol the maze. Contact with an enemy results in death&lt;br&gt;
+&nbsp;    &lt;b&gt;Holes:&lt;/b&gt; Falling into a hole results in instant death&lt;br&gt;
+&nbsp;    &lt;b&gt;Ice Tiles:&lt;/b&gt; Stepping on ice freezes Chap in place for 3 seconds, preventing any movement&lt;br&gt;
+&nbsp;    &lt;b&gt;Walls:&lt;/b&gt; Solid obstacles that cannot be passed through&lt;br&gt;
+&nbsp;    &lt;b&gt;Info Tiles:&lt;/b&gt; Standing on these tiles displays helpful information about the level&lt;br&gt;
+&nbsp;    &lt;b&gt;Free Tiles:&lt;/b&gt; Standard floor tiles that can be walked on safely&lt;/p&gt;
+&nbsp;
+&nbsp;    &lt;h3 style=&#39;color: #FFD700; margin-top: 25px;&#39;&gt;Gameplay&lt;/h3&gt;
+&nbsp;    &lt;p&gt;Use the arrow keys to move Chap through the maze. Walking over a key card automatically picks it up and adds it to your inventory. You can hold multiple key cards at once.&lt;br&gt;&lt;br&gt;
+&nbsp;    
+&nbsp;    When you walk into a locked door, if you have the matching coloured key card, the door opens immediately. Doors stay open once unlocked.&lt;br&gt;&lt;br&gt;
+&nbsp;    
+&nbsp;    The primary objective is collecting every treasure in the level. The exit lock remains impassable until all treasures have been collected. Once you have them all, the exit lock opens and you can proceed to the exit tile to complete the level.&lt;br&gt;&lt;br&gt;
+&nbsp;    
+&nbsp;    Each level has a countdown timer visible on screen. If the timer reaches zero before you reach the exit, the level restarts from the beginning.&lt;/p&gt;
+&nbsp;
+&nbsp;    &lt;h3 style=&#39;color: #FFD700; margin-top: 25px;&#39;&gt;Hazards&lt;/h3&gt;
+&nbsp;    &lt;p&gt;&lt;b&gt;Enemies:&lt;/b&gt; Any contact results  in death. Avoid at all costs, make sure to move quickly to avoid them&lt;br&gt;&lt;br&gt;
+&nbsp;    
+&nbsp;    &lt;b&gt;Holes:&lt;/b&gt; Instant death. Avoid at all costs, be careful when moving quickly or evading enemies.&lt;br&gt;&lt;br&gt;
+&nbsp;    
+&nbsp;    &lt;b&gt;Ice Tiles:&lt;/b&gt; Freeze you in place for 3 seconds. This leaves you vulnerable to approaching enemies and wastes precious time.&lt;/p&gt;
+&nbsp;
+&nbsp;    &lt;h3 style=&#39;color: #FFD700; margin-top: 25px;&#39;&gt;Progression&lt;/h3&gt;
+&nbsp;    &lt;p&gt;The game contains two levels, each with unique layouts and challenges. Complete both levels to finish the game.&lt;/p&gt;
+&nbsp;    
+&nbsp;    &lt;/body&gt;
+&nbsp;    &lt;/html&gt;
+&nbsp;    &quot;&quot;&quot;;
+&nbsp;
+<b class="nc">&nbsp;        JEditorPane helpTextArea = new JEditorPane(&quot;text/html&quot;, helpText);</b>
+<b class="nc">&nbsp;        helpTextArea.setEditable(false);</b>
+<b class="nc">&nbsp;        helpTextArea.setOpaque(false);</b>
+<b class="nc">&nbsp;        helpTextArea.setForeground(GameButton.COLOUR);</b>
+<b class="nc">&nbsp;        helpTextArea.setFont(Futura.SIZE_12.font());</b>
+&nbsp;
+<b class="nc">&nbsp;        JScrollPane scrollPane = new JScrollPane(helpTextArea);</b>
+<b class="nc">&nbsp;        scrollPane.setOpaque(false);</b>
+<b class="nc">&nbsp;        scrollPane.getViewport().setOpaque(false);</b>
+<b class="nc">&nbsp;        scrollPane.setBorder(BorderFactory.createEmptyBorder());</b>
+<b class="nc">&nbsp;        scrollPane.setPreferredSize(new Dimension(850, 400));</b>
+<b class="nc">&nbsp;        scrollPane.setAlignmentX(Component.CENTER_ALIGNMENT);</b>
+&nbsp;
+<b class="nc">&nbsp;        return scrollPane;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Create the close button to hide the help overlay.
+&nbsp;     * @return The close button.
+&nbsp;     */
+&nbsp;    private JPanel createCloseButton() {
+<b class="nc">&nbsp;        JPanel button_panel = new JPanel();</b>
+<b class="nc">&nbsp;        button_panel.setOpaque(false);</b>
+<b class="nc">&nbsp;        button_panel.setLayout(new BoxLayout(button_panel, BoxLayout.Y_AXIS));</b>
+&nbsp;
+<b class="nc">&nbsp;        GameButton closeButton = new GameButton(&quot;Close&quot;, AppWindow::hideHelpOverlay, window, 200, 50,</b>
+&nbsp;                Component.CENTER_ALIGNMENT, SwingConstants.CENTER);
+&nbsp;
+<b class="nc">&nbsp;        button_panel.add(closeButton);</b>
+&nbsp;
+<b class="nc">&nbsp;        return button_panel;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:13</div>
+</div>
+</body>
+</html>

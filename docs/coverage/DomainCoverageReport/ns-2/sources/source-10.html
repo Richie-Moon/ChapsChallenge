@@ -1,0 +1,290 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Tile</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.domain</a>
+</div>
+
+<h1>Coverage Summary for Class: Tile (nz.ac.wgtn.swen225.lc.domain)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Tile</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (14/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    78.6%
+  </span>
+  <span class="absValue">
+    (11/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    91.2%
+  </span>
+  <span class="absValue">
+    (31/34)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.domain;
+&nbsp;
+&nbsp;import java.util.HashMap;
+&nbsp;import java.util.Map;
+&nbsp;import java.util.function.Supplier;
+&nbsp;
+&nbsp;/**
+&nbsp; * Represents a Tile on the game board.
+&nbsp; *
+&nbsp; * @author Richie Moon 300663174
+&nbsp; */
+&nbsp;public abstract class Tile {
+&nbsp;    /**
+&nbsp;     * Map of tile characters (&#39;w&#39; for wall, &#39;f&#39; for floor) to Tile constructors/instances.
+&nbsp;     */
+<b class="fc">&nbsp;    private static final Map&lt;String, Supplier&lt;? extends Tile&gt;&gt; tileRegistry = new HashMap&lt;&gt;();</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor for Tile.
+&nbsp;     */
+<b class="fc">&nbsp;    Tile() {</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    static {
+<b class="fc">&nbsp;        registerTile(&quot;w&quot;, WallTile::instance);</b>
+<b class="fc">&nbsp;        registerTile(&quot;f&quot;, FloorTile::new);</b>
+<b class="fc">&nbsp;        registerTile(&quot;i&quot;, InfoTile::new);</b>
+<b class="fc">&nbsp;        registerTile(&quot;if&quot;, IceTile::new);</b>
+<b class="fc">&nbsp;        registerTile(&quot;h&quot;, HoleTile::instance);</b>
+<b class="fc">&nbsp;        registerTile(&quot;&quot;, VoidTile::instance);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The filename key associated with the tile.
+&nbsp;     */
+<b class="fc">&nbsp;    String filenameKey = toString();</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * The Interactable on the tile.
+&nbsp;     */
+&nbsp;    private Interactable interactable;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Factory method for creating Tile instances.
+&nbsp;     *
+&nbsp;     * @param key The tile character to create.
+&nbsp;     * @return The Tile instance.
+&nbsp;     * @throws IllegalArgumentException If the given key does not exist in the tileRegistry.
+&nbsp;     */
+&nbsp;    public static Tile of(String key) {
+<b class="fc">&nbsp;        return tileRegistry.computeIfAbsent(key, k -&gt; {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Tile key &quot; + k + &quot;does not exist. Valid tile keys are: \n&quot; + tileRegistry.keySet());</b>
+<b class="fc">&nbsp;        }).get();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Registers a tile with the given key and tileSupplier.
+&nbsp;     *
+&nbsp;     * @param key          The tile character to register.
+&nbsp;     * @param tileSupplier The supplier of the tile instance.
+&nbsp;     * @throws IllegalArgumentException If the key already exists, or if the key or tileSupplier is null.
+&nbsp;     */
+&nbsp;    private static void registerTile(String key, Supplier&lt;? extends Tile&gt; tileSupplier) {
+<b class="pc">&nbsp;        if (tileRegistry.containsKey(key)) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Tile key already exists. Key: &quot; + key);</b>
+<b class="pc">&nbsp;        } else if (tileSupplier == null) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Tile supplier cannot be null.&quot;);</b>
+<b class="pc">&nbsp;        } else if (key == null) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(&quot;Tile key cannot be null.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        tileRegistry.put(key, tileSupplier);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Get the interactable on the tile.
+&nbsp;     *
+&nbsp;     * @return The Interactable on the tile.
+&nbsp;     * @throws IllegalStateException If the tile cannot have an item on it.
+&nbsp;     */
+&nbsp;    public Interactable interactable() {
+<b class="fc">&nbsp;        if (this.interactable == null) {</b>
+<b class="fc">&nbsp;            throw new IllegalStateException(&quot;Tile does not have an interactable item on it.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return this.interactable;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Set the interactable on the tile.
+&nbsp;     *
+&nbsp;     * @param interactable The Interactable to place on the tile.
+&nbsp;     * @throws IllegalStateException When the tile cannot have certain types of items on them.
+&nbsp;     */
+&nbsp;    public void interactable(Interactable interactable) {
+<b class="fc">&nbsp;        if (interactable == null) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Interactable cannot be null.&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        this.interactable = interactable;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns whether the tile is empty
+&nbsp;     *
+&nbsp;     * @return True if the tile has a void interactable, false otherwise.
+&nbsp;     */
+&nbsp;    public boolean isEmpty() {
+<b class="fc">&nbsp;        return this.interactable().isVoid();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Determines if the tile is walkable.
+&nbsp;     * Uses the template method pattern (with isTileWalkable()).
+&nbsp;     *
+&nbsp;     * @return True if the Tile is walkable, false otherwise.
+&nbsp;     */
+&nbsp;    final boolean isWalkable() {
+<b class="fc">&nbsp;        return this.isTileWalkable() &amp;&amp; this.interactable().isWalkable();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Determines if the tile itself is walkable, based on Tile type.
+&nbsp;     *
+&nbsp;     * @return True if walkable, false otherwise.
+&nbsp;     */
+&nbsp;    protected abstract boolean isTileWalkable();
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Determines if the tile allows enemies to walk on it.
+&nbsp;     *
+&nbsp;     * @return True if the tile allows enemies to walk on it, false otherwise.
+&nbsp;     */
+&nbsp;    public boolean allowsEnemy() {
+<b class="fc">&nbsp;        return false;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns whether the tile is void.
+&nbsp;     *
+&nbsp;     * @return True if the tile is void, false otherwise.
+&nbsp;     */
+&nbsp;    public boolean isVoid() {
+<b class="fc">&nbsp;        return false;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns whether the tile is ice.
+&nbsp;     *
+&nbsp;     * @return True if the tile is ice, false otherwise.
+&nbsp;     */
+&nbsp;    public boolean isIce() {
+<b class="fc">&nbsp;        return false;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Interact with the tile&#39;s interactable item.
+&nbsp;     *
+&nbsp;     * @param location The location of the tile.
+&nbsp;     */
+&nbsp;    public void interact(Maze.Point location) {
+<b class="fc">&nbsp;        this.interactable().interact(location);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Provides the filename key associated with the tile.
+&nbsp;     *
+&nbsp;     * @return The filename key associated with the tile.
+&nbsp;     */
+&nbsp;    public String filenameKey() {
+<b class="fc">&nbsp;        if (!this.isEmpty()) {</b>
+<b class="fc">&nbsp;            return this.interactable().filenameKey();</b>
+&nbsp;        } else {
+<b class="fc">&nbsp;            return this.filenameKey;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:13</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,177 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Sound</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">nz.ac.wgtn.swen225.lc.renderer</a>
+</div>
+
+<h1>Coverage Summary for Class: Sound (nz.ac.wgtn.swen225.lc.renderer)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Sound</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    62.5%
+  </span>
+  <span class="absValue">
+    (5/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    91.7%
+  </span>
+  <span class="absValue">
+    (11/12)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package nz.ac.wgtn.swen225.lc.renderer;
+&nbsp;
+&nbsp;import javax.sound.sampled.*;
+&nbsp;import java.io.File;
+&nbsp;import java.io.IOException;
+&nbsp;
+&nbsp;/**
+&nbsp; * Class for a Sound effect.
+&nbsp; * Loads the audio file and provides methods to play, stop, and loop the sound.
+&nbsp; *
+&nbsp; * @author Samuel Collinson 300664167
+&nbsp; */
+&nbsp;public class Sound {
+&nbsp;    // The sound effect clip.
+&nbsp;    private Clip clip;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor for Sound.
+&nbsp;     * @param filename path to a sound effect file. Must be WAV format.
+&nbsp;     */
+<b class="fc">&nbsp;    public Sound(String filename){</b>
+&nbsp;        try{
+&nbsp;            // Load the sound effect.
+<b class="fc">&nbsp;            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(new File(filename));</b>
+<b class="fc">&nbsp;            clip = AudioSystem.getClip();</b>
+<b class="fc">&nbsp;            clip.open(audioInputStream);</b>
+&nbsp;        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+<b class="nc">&nbsp;            throw new RuntimeException(e);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Play the sound effect.
+&nbsp;     */
+&nbsp;    public void playSound(){
+<b class="pc">&nbsp;        if(clip != null) {</b>
+&nbsp;            // Position the clip to the beginning of the sound effect.
+<b class="fc">&nbsp;            clip.setFramePosition(0);</b>
+<b class="fc">&nbsp;            clip.start();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Stop the sound effect.
+&nbsp;     */
+&nbsp;    public void stopSound(){
+&nbsp;        // Check if the clip is running before stopping it.
+<b class="pc">&nbsp;        if(clip != null &amp;&amp; clip.isRunning()){</b>
+<b class="fc">&nbsp;            clip.stop();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Loop the sound effect.
+&nbsp;     */
+&nbsp;    public void loopSound(){
+<b class="pc">&nbsp;        if(clip != null) {</b>
+<b class="fc">&nbsp;            clip.loop(Clip.LOOP_CONTINUOUSLY);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 21:19</div>
+</div>
+</body>
+</html>
